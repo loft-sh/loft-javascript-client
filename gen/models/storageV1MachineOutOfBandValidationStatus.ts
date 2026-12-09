@@ -10,17 +10,17 @@
  * Do not edit the class manually.
  */
 
-import { StorageV1MachineHostValidationProfileResult } from '../models/storageV1MachineHostValidationProfileResult.js';
+import { StorageV1MachineValidationProfileResult } from '../models/storageV1MachineValidationProfileResult.js';
 
 
 /**
-* MachineOutOfBandValidationStatus is a machine\'s last check against its host validation profiles.
+* MachineOutOfBandValidationStatus is a machine\'s last check against its machine validation profiles.
 */
 export class StorageV1MachineOutOfBandValidationStatus {
     /**
-    * Profiles holds one result per host validation profile the machine was checked against, by profile name. A profile added to a node type after this check has no entry, and does not count as matched.
+    * Profiles holds one result per machine validation profile the machine was checked against, by profile name. A profile that started selecting the machine after this check has no entry, and does not count as matched.
     */
-    'profiles'?: Array<StorageV1MachineHostValidationProfileResult>;
+    'profiles'?: Array<StorageV1MachineValidationProfileResult>;
     /**
     * ReadTime is when the settings behind the profile results were read. The retry of a RebootRequired or ReadFailed profile counts from it.
     */
@@ -32,7 +32,7 @@ export class StorageV1MachineOutOfBandValidationStatus {
         {
             "name": "profiles",
             "baseName": "profiles",
-            "type": "Array<StorageV1MachineHostValidationProfileResult>",
+            "type": "Array<StorageV1MachineValidationProfileResult>",
             "format": ""
         },
         {

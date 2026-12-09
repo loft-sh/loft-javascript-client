@@ -47,7 +47,7 @@ import {
   V1Table,
   VersionV1Version,
 } from "./types"
-import { arrStrict } from "@loft-enterprise/shared"
+import { arr } from "@loft-enterprise/shared"
 
 const CookieOptions: Cookies.CookieAttributes = {
   secure: true,
@@ -192,7 +192,7 @@ class Client {
       }
 
       // A server without spec.reviews drops the field and answers without statuses.
-      const statuses = arrStrict(response.val.status?.statuses)
+      const statuses = arr(response.val.status?.statuses)
       if (statuses.length !== chunk.length) {
         return Return.Failed(`access review answered ${statuses.length} of ${chunk.length} reviews`)
       }
@@ -790,7 +790,7 @@ class Client {
         headers["Impersonate-User"] = impersonatedUser.subject
       }
 
-      ;[...arrStrict(impersonatedUser.groups), ...arrStrict(extraGroups)].forEach((group) => {
+      ;[...arr(impersonatedUser.groups), ...arr(extraGroups)].forEach((group) => {
         if (headers["Impersonate-Joined-Group"]) {
           headers["Impersonate-Joined-Group"] += ", " + group
         } else {
@@ -990,7 +990,7 @@ class Request<T> {
     }
 
     let promises = []
-    for (let j = 0; j < arrStrict(apiVersionsResult.val.versions).length; j++) {
+    for (let j = 0; j < arr(apiVersionsResult.val.versions).length; j++) {
       promises.push(
         (async (index: number) => {
           const version = apiVersionsResult.val.versions[index]
@@ -1036,12 +1036,12 @@ class Request<T> {
     }
 
     // get all versions and retrieve resources
-    for (let i = 0; i < arrStrict(apisGroupListResult.val.groups).length; i++) {
+    for (let i = 0; i < arr(apisGroupListResult.val.groups).length; i++) {
       const group = apisGroupListResult.val.groups[i]
       if (group === undefined) {
         continue
       }
-      for (let j = 0; j < arrStrict(group.versions).length; j++) {
+      for (let j = 0; j < arr(group.versions).length; j++) {
         promises.push(
           (async (index: number, group: V1APIGroup) => {
             const version = group.versions[index]

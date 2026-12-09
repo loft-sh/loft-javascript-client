@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 
+import { ManagementV1SelfLinuxUser } from '../models/managementV1SelfLinuxUser.js';
 import { ManagementV1UserInfo } from '../models/managementV1UserInfo.js';
 import { StorageV1AccessKeyScope } from '../models/storageV1AccessKeyScope.js';
 import { StorageV1EntityInfo } from '../models/storageV1EntityInfo.js';
@@ -41,6 +42,7 @@ export class ManagementV1SelfStatus {
     * InstanceID is the loft instance id
     */
     'instanceID'?: string;
+    'linuxUser'?: ManagementV1SelfLinuxUser;
     /**
     * LoftHost is the host of the loft instance
     */
@@ -103,6 +105,12 @@ export class ManagementV1SelfStatus {
             "name": "instanceID",
             "baseName": "instanceID",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "linuxUser",
+            "baseName": "linuxUser",
+            "type": "ManagementV1SelfLinuxUser",
             "format": ""
         },
         {

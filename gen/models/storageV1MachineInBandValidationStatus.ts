@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 
+import { StorageV1MachineInBandValidationProfileResult } from '../models/storageV1MachineInBandValidationProfileResult.js';
 import { StorageV1MachineValidationCertification } from '../models/storageV1MachineValidationCertification.js';
 import { StorageV1MachineValidationRejoin } from '../models/storageV1MachineValidationRejoin.js';
 
@@ -44,12 +45,20 @@ export class StorageV1MachineInBandValidationStatus {
     */
     'message'?: string;
     /**
+    * Namespace is the namespace of the validation cluster the attempt\'s Certification runs in: the one the validation tier named when the attempt\'s profiles were fixed. It does not change while the attempt lasts. Unset until then.
+    */
+    'namespace'?: string;
+    /**
     * NodeName is the node the machine joined the validation cluster as.
     */
     'nodeName'?: string;
+    /**
+    * Profiles holds one result per machine validation profile whose in-band check the attempt runs, by profile name. They are the profiles that selected the machine when the attempt reached its setup. A later change to the profiles that select the machine neither changes them nor starts a new attempt. The attempt passes only if every one passed.
+    */
+    'profiles'?: Array<StorageV1MachineInBandValidationProfileResult>;
     'rejoin'?: StorageV1MachineValidationRejoin;
     /**
-    * Result is where the attempt stands. Only Passed lets the machine be assigned to a tenant or used for an instance on a provider with a validation tier.  Possible enum values:  - `\"JoinFailed\"` is when the validation NodeClaim failed or the node did not join before the join deadline.  - `\"Joining\"` is while the validation NodeClaim exists and its node has not joined the validation cluster.  - `\"Passed\"` is once the Certification passed.  - `\"Running\"` is while the Certification runs on the node.  - `\"SetupFailed\"` is when the Certification did not test the node: its ConfigMap is missing or not understood, the Certification kind is not served in the validation cluster, the setup deadline passed, or the Certification failed without recording the node, succeeded without testing it, was deleted, or did not finish within its timeouts and the setup timeout.  - `\"Starting\"` is once the node joined and before the Certification runs.  - `\"TestFailed\"` is when the Certification failed and recorded the node in the failed nodes of a category. The message lists the reasons recorded for the node.
+    * Result is where the attempt stands. Only Passed lets the machine be assigned to a tenant or used for an instance on a provider with a validation tier.  Possible enum values:  - `\"JoinFailed\"` is when the validation NodeClaim failed or the node did not join before the join deadline.  - `\"Joining\"` is while the validation NodeClaim exists and its node has not joined the validation cluster.  - `\"Passed\"` is once the Certification passed.  - `\"Running\"` is while the Certification runs on the node.  - `\"SetupFailed\"` is when the Certification did not test the node: its ConfigMap is missing or not understood, the Certification kind is not served in the validation cluster, the setup deadline passed, or the Certification failed without recording the node, succeeded without testing it, was deleted, or did not finish within its timeouts and the setup timeout. It is also when until the setup deadline no machine validation profile with an in-band check selected the machine or its labels were not known. For a profile, it is also when until the setup deadline the profile was gone, its check was one this version cannot run or its ConfigMap was missing, when its ConfigMap is not understood, and when its template cannot run in one Certification with another profile\'s.  - `\"Starting\"` is once the node joined and before the Certification runs.  - `\"TestFailed\"` is when the Certification failed and recorded the node in the failed nodes of a category. The message lists the reasons recorded for the node.
     */
     'result'?: StorageV1MachineInBandValidationStatusResultEnum;
     /**
@@ -107,9 +116,21 @@ export class StorageV1MachineInBandValidationStatus {
             "format": ""
         },
         {
+            "name": "namespace",
+            "baseName": "namespace",
+            "type": "string",
+            "format": ""
+        },
+        {
             "name": "nodeName",
             "baseName": "nodeName",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "profiles",
+            "baseName": "profiles",
+            "type": "Array<StorageV1MachineInBandValidationProfileResult>",
             "format": ""
         },
         {

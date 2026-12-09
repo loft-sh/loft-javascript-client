@@ -32,6 +32,10 @@ export class ManagementV1StorageVolumeStatus {
     */
     'credentialsSecret'?: string;
     /**
+    * Encrypted is whether the vendor reports the volume as encrypted at rest.
+    */
+    'encrypted'?: boolean;
+    /**
     * Message is a human readable message for the phase.
     */
     'message'?: string;
@@ -84,6 +88,12 @@ export class ManagementV1StorageVolumeStatus {
             "name": "credentialsSecret",
             "baseName": "credentialsSecret",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "encrypted",
+            "baseName": "encrypted",
+            "type": "boolean",
             "format": ""
         },
         {

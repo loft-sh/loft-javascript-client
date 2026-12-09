@@ -11,6 +11,7 @@
  */
 
 import { StorageV1Access } from '../models/storageV1Access.js';
+import { StorageV1OSImageSource } from '../models/storageV1OSImageSource.js';
 import { StorageV1UserOrTeam } from '../models/storageV1UserOrTeam.js';
 
 
@@ -40,6 +41,7 @@ export class ManagementV1OSImageSpec {
     * Properties is the configuration for the OS image
     */
     'properties'?: { [key: string]: string; };
+    'source'?: StorageV1OSImageSource;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -84,6 +86,12 @@ export class ManagementV1OSImageSpec {
             "name": "properties",
             "baseName": "properties",
             "type": "{ [key: string]: string; }",
+            "format": ""
+        },
+        {
+            "name": "source",
+            "baseName": "source",
+            "type": "StorageV1OSImageSource",
             "format": ""
         }    ];
 

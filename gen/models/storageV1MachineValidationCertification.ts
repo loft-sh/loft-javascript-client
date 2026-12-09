@@ -18,7 +18,7 @@ import { StorageV1MachineValidationArtifact } from '../models/storageV1MachineVa
 */
 export class StorageV1MachineValidationCertification {
     /**
-    * Name is the Certification, in the namespace of its ConfigMap. It is cleared once the Certification is deleted, a day after the attempt finished.
+    * Name is the Certification, in the attempt\'s namespace. It is cleared once the Certification is deleted, a day after the attempt finished.
     */
     'name'?: string;
     'report'?: StorageV1MachineValidationArtifact;
@@ -26,10 +26,6 @@ export class StorageV1MachineValidationCertification {
     * StartTime is when the Certification was created.
     */
     'startTime'?: Date;
-    /**
-    * TemplateHash is the hash of the certificationTemplate the Certification was created from. It hashes the template\'s content, so neither its formatting nor the rest of its ConfigMap changes it. A changed template does not invalidate a pass, so this says which template a pass was for.
-    */
-    'templateHash'?: string;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -51,12 +47,6 @@ export class StorageV1MachineValidationCertification {
             "baseName": "startTime",
             "type": "Date",
             "format": "date-time"
-        },
-        {
-            "name": "templateHash",
-            "baseName": "templateHash",
-            "type": "string",
-            "format": ""
         }    ];
 
     static getAttributeTypeMap() {

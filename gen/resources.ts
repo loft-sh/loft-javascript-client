@@ -26,13 +26,13 @@ import {ManagementV1DatabaseConnector} from "./models/managementV1DatabaseConnec
 import {ManagementV1DirectClusterEndpointToken} from "./models/managementV1DirectClusterEndpointToken"
 import {ManagementV1Event} from "./models/managementV1Event"
 import {ManagementV1Feature} from "./models/managementV1Feature"
-import {ManagementV1HostValidationProfile} from "./models/managementV1HostValidationProfile"
 import {ManagementV1IngressAuthToken} from "./models/managementV1IngressAuthToken"
 import {ManagementV1Kiosk} from "./models/managementV1Kiosk"
 import {ManagementV1LicenseRequest} from "./models/managementV1LicenseRequest"
 import {ManagementV1License} from "./models/managementV1License"
 import {ManagementV1LoftUpgrade} from "./models/managementV1LoftUpgrade"
 import {ManagementV1MachineConfigTemplate} from "./models/managementV1MachineConfigTemplate"
+import {ManagementV1MachineValidationProfile} from "./models/managementV1MachineValidationProfile"
 import {ManagementV1Machine} from "./models/managementV1Machine"
 import {ManagementV1NetworkEnvironment} from "./models/managementV1NetworkEnvironment"
 import {ManagementV1NetworkPeerDebug} from "./models/managementV1NetworkPeerDebug"
@@ -64,10 +64,14 @@ import {ManagementV1ResetAccessKey} from "./models/managementV1ResetAccessKey"
 import {ManagementV1SSHKey} from "./models/managementV1SSHKey"
 import {ManagementV1SelfSubjectAccessReview} from "./models/managementV1SelfSubjectAccessReview"
 import {ManagementV1Self} from "./models/managementV1Self"
+import {ManagementV1SlurmClusterMembers} from "./models/managementV1SlurmClusterMembers"
+import {ManagementV1SlurmCluster} from "./models/managementV1SlurmCluster"
+import {ManagementV1SlurmNodeSet} from "./models/managementV1SlurmNodeSet"
+import {ManagementV1SlurmPartition} from "./models/managementV1SlurmPartition"
+import {ManagementV1SlurmTemplate} from "./models/managementV1SlurmTemplate"
 import {ManagementV1SpaceInstance} from "./models/managementV1SpaceInstance"
 import {ManagementV1SpaceTemplate} from "./models/managementV1SpaceTemplate"
 import {ManagementV1StackInstanceOutputs} from "./models/managementV1StackInstanceOutputs"
-import {ManagementV1StackInstanceView} from "./models/managementV1StackInstanceView"
 import {ManagementV1StackInstance} from "./models/managementV1StackInstance"
 import {ManagementV1StackTemplate} from "./models/managementV1StackTemplate"
 import {ManagementV1StorageAccount} from "./models/managementV1StorageAccount"
@@ -134,7 +138,6 @@ export type TGenResources = {
   ManagementV1DirectClusterEndpointToken: GroupVersionResource<ManagementV1DirectClusterEndpointToken>
   ManagementV1Event: GroupVersionResource<ManagementV1Event>
   ManagementV1Feature: GroupVersionResource<ManagementV1Feature>
-  ManagementV1HostValidationProfile: GroupVersionResource<ManagementV1HostValidationProfile>
   ManagementV1IngressAuthToken: GroupVersionResource<ManagementV1IngressAuthToken>
   ManagementV1Kiosk: GroupVersionResource<ManagementV1Kiosk>
   ManagementV1License: GroupVersionResource<ManagementV1License>
@@ -142,6 +145,7 @@ export type TGenResources = {
   ManagementV1LoftUpgrade: GroupVersionResource<ManagementV1LoftUpgrade>
   ManagementV1Machine: GroupVersionResource<ManagementV1Machine>
   ManagementV1MachineConfigTemplate: GroupVersionResource<ManagementV1MachineConfigTemplate>
+  ManagementV1MachineValidationProfile: GroupVersionResource<ManagementV1MachineValidationProfile>
   ManagementV1NetworkEnvironment: GroupVersionResource<ManagementV1NetworkEnvironment>
   ManagementV1NetworkPeer: GroupVersionResource<ManagementV1NetworkPeer>
   ManagementV1NetworkPeerDebug: GroupVersionResource<ManagementV1NetworkPeerDebug>
@@ -172,11 +176,15 @@ export type TGenResources = {
   ManagementV1SSHKey: GroupVersionResource<ManagementV1SSHKey>
   ManagementV1Self: GroupVersionResource<ManagementV1Self>
   ManagementV1SelfSubjectAccessReview: GroupVersionResource<ManagementV1SelfSubjectAccessReview>
+  ManagementV1SlurmCluster: GroupVersionResource<ManagementV1SlurmCluster>
+  ManagementV1SlurmClusterMembers: GroupVersionResource<ManagementV1SlurmClusterMembers>
+  ManagementV1SlurmNodeSet: GroupVersionResource<ManagementV1SlurmNodeSet>
+  ManagementV1SlurmPartition: GroupVersionResource<ManagementV1SlurmPartition>
+  ManagementV1SlurmTemplate: GroupVersionResource<ManagementV1SlurmTemplate>
   ManagementV1SpaceInstance: GroupVersionResource<ManagementV1SpaceInstance>
   ManagementV1SpaceTemplate: GroupVersionResource<ManagementV1SpaceTemplate>
   ManagementV1StackInstance: GroupVersionResource<ManagementV1StackInstance>
   ManagementV1StackInstanceOutputs: GroupVersionResource<ManagementV1StackInstanceOutputs>
-  ManagementV1StackInstanceView: GroupVersionResource<ManagementV1StackInstanceView>
   ManagementV1StackTemplate: GroupVersionResource<ManagementV1StackTemplate>
   ManagementV1StorageAccount: GroupVersionResource<ManagementV1StorageAccount>
   ManagementV1StorageProfile: GroupVersionResource<ManagementV1StorageProfile>
@@ -425,14 +433,6 @@ export const GenResources: TGenResources = {
     namespaced: false,
     kind: "Feature",
   },
-  ManagementV1HostValidationProfile: {
-    group: "management.loft.sh",
-    version: "v1",
-    resource: "hostvalidationprofiles",
-    subResource: "",
-    namespaced: false,
-    kind: "HostValidationProfile",
-  },
   ManagementV1IngressAuthToken: {
     group: "management.loft.sh",
     version: "v1",
@@ -488,6 +488,14 @@ export const GenResources: TGenResources = {
     subResource: "",
     namespaced: false,
     kind: "MachineConfigTemplate",
+  },
+  ManagementV1MachineValidationProfile: {
+    group: "management.loft.sh",
+    version: "v1",
+    resource: "machinevalidationprofiles",
+    subResource: "",
+    namespaced: false,
+    kind: "MachineValidationProfile",
   },
   ManagementV1NetworkEnvironment: {
     group: "management.loft.sh",
@@ -729,6 +737,46 @@ export const GenResources: TGenResources = {
     namespaced: false,
     kind: "SelfSubjectAccessReview",
   },
+  ManagementV1SlurmCluster: {
+    group: "management.loft.sh",
+    version: "v1",
+    resource: "slurmclusters",
+    subResource: "",
+    namespaced: true,
+    kind: "SlurmCluster",
+  },
+  ManagementV1SlurmClusterMembers: {
+    group: "management.loft.sh",
+    version: "v1",
+    resource: "slurmclusters",
+    subResource: "members",
+    namespaced: true,
+    kind: "SlurmClusterMembers",
+  },
+  ManagementV1SlurmNodeSet: {
+    group: "management.loft.sh",
+    version: "v1",
+    resource: "slurmnodesets",
+    subResource: "",
+    namespaced: true,
+    kind: "SlurmNodeSet",
+  },
+  ManagementV1SlurmPartition: {
+    group: "management.loft.sh",
+    version: "v1",
+    resource: "slurmpartitions",
+    subResource: "",
+    namespaced: true,
+    kind: "SlurmPartition",
+  },
+  ManagementV1SlurmTemplate: {
+    group: "management.loft.sh",
+    version: "v1",
+    resource: "slurmtemplates",
+    subResource: "",
+    namespaced: false,
+    kind: "SlurmTemplate",
+  },
   ManagementV1SpaceInstance: {
     group: "management.loft.sh",
     version: "v1",
@@ -760,14 +808,6 @@ export const GenResources: TGenResources = {
     subResource: "outputs",
     namespaced: true,
     kind: "StackInstanceOutputs",
-  },
-  ManagementV1StackInstanceView: {
-    group: "management.loft.sh",
-    version: "v1",
-    resource: "stackinstances",
-    subResource: "view",
-    namespaced: true,
-    kind: "StackInstanceView",
   },
   ManagementV1StackTemplate: {
     group: "management.loft.sh",

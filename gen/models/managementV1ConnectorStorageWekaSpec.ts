@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 
+import { ManagementV1ConnectorStorageWekaClientSpec } from '../models/managementV1ConnectorStorageWekaClientSpec.js';
 
 
 /**
@@ -20,6 +21,7 @@ export class ManagementV1ConnectorStorageWekaSpec {
     * CAData is the PEM bundle that verifies the management endpoints. Data key \"caData\".
     */
     'caData'?: string;
+    'client'?: ManagementV1ConnectorStorageWekaClientSpec;
     /**
     * Endpoints are the management URLs of the cluster\'s backends, https://host:14000, comma separated; two or more give the platform a failover. Data key \"endpoints\". Required.
     */
@@ -48,6 +50,12 @@ export class ManagementV1ConnectorStorageWekaSpec {
             "name": "caData",
             "baseName": "caData",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "client",
+            "baseName": "client",
+            "type": "ManagementV1ConnectorStorageWekaClientSpec",
             "format": ""
         },
         {

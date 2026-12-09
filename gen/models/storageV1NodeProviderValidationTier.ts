@@ -18,14 +18,6 @@ import { StorageV1NodeProviderValidationVirtualClusterRef } from '../models/stor
 */
 export class StorageV1NodeProviderValidationTier {
     /**
-    * CertificationConfigMapName is the ConfigMap in the validation cluster that configures the Certification a machine runs there. Defaults to \"pre-ingestion-host-validation\".
-    */
-    'certificationConfigMapName'?: string;
-    /**
-    * CertificationConfigMapNamespace is the namespace of the Certification\'s ConfigMap in the validation cluster. The Certification runs in it too. Defaults to \"vcluster-platform\".
-    */
-    'certificationConfigMapNamespace'?: string;
-    /**
     * CertificationPollInterval is how often the platform checks the running Certification for its result. A Certification that runs for hours can be checked less often. Defaults to 1m.
     */
     'certificationPollInterval'?: string;
@@ -33,6 +25,10 @@ export class StorageV1NodeProviderValidationTier {
     * JoinTimeout is how long a machine has to join the validation cluster once the platform starts joining it. Defaults to 1h.
     */
     'joinTimeout'?: string;
+    /**
+    * Namespace is the namespace of the validation cluster the tier\'s in-band checks run in: the platform reads there the ConfigMaps the machine validation profiles name, and creates the Certifications there. An attempt keeps the namespace it started its checks in: a change applies to the attempts that come after. Defaults to \"vcluster-platform\".
+    */
+    'namespace'?: string;
     /**
     * NetworkEnvironmentRef is the NetworkEnvironment of this provider a machine joins the validation cluster in, for a provider that needs one.
     */
@@ -42,7 +38,7 @@ export class StorageV1NodeProviderValidationTier {
     */
     'osImageRef': string;
     /**
-    * SetupTimeout is how long the platform keeps trying to set up the Certification, from the join, or from the start of an attempt that did not join, before it fails the attempt as SetupFailed. A running Certification gets it on top of its own timeouts, set in its ConfigMap, for its workloads to schedule. Defaults to 45m.
+    * SetupTimeout is how long the platform keeps trying to set up the Certification, from the join, or from the start of an attempt that did not join, before it fails the attempt as SetupFailed. A running Certification gets it on top of its own timeouts, set in the profiles\' ConfigMaps, for its workloads to schedule. Defaults to 45m.
     */
     'setupTimeout'?: string;
     'virtualClusterRef': StorageV1NodeProviderValidationVirtualClusterRef;
@@ -50,18 +46,6 @@ export class StorageV1NodeProviderValidationTier {
     static readonly discriminator: string | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
-        {
-            "name": "certificationConfigMapName",
-            "baseName": "certificationConfigMapName",
-            "type": "string",
-            "format": ""
-        },
-        {
-            "name": "certificationConfigMapNamespace",
-            "baseName": "certificationConfigMapNamespace",
-            "type": "string",
-            "format": ""
-        },
         {
             "name": "certificationPollInterval",
             "baseName": "certificationPollInterval",
@@ -71,6 +55,12 @@ export class StorageV1NodeProviderValidationTier {
         {
             "name": "joinTimeout",
             "baseName": "joinTimeout",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "namespace",
+            "baseName": "namespace",
             "type": "string",
             "format": ""
         },

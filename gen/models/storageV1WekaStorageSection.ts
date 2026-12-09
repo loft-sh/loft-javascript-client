@@ -18,7 +18,7 @@ import { StorageV1WekaStorageMount } from '../models/storageV1WekaStorageMount.j
 */
 export class StorageV1WekaStorageSection {
     /**
-    * CSIUser is the body of POST /users for the identity tenant clusters mount with, minus username and password. The role defaults to CSI.
+    * CSIUser is the body of POST /users for the identity tenant cluster node plugins log in with, minus username and password. The role defaults to CSI, the least csi-wekafs accepts.
     */
     'csiUser'?: any;
     /**
@@ -27,7 +27,7 @@ export class StorageV1WekaStorageSection {
     'filesystem'?: any;
     'mount'?: StorageV1WekaStorageMount;
     /**
-    * MountUser is the body of POST /users for the identity machines mount with, minus username and password. The role defaults to Regular, which a mount token needs.
+    * MountUser is the body of POST /users for the mount-only identity machines mount with, minus username and password. The role defaults to Regular, which a mount token needs.
     */
     'mountUser'?: any;
     /**
