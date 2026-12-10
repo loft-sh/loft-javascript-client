@@ -12,6 +12,7 @@
 
 import { StorageV1Access } from '../models/storageV1Access.js';
 import { StorageV1AllowedCluster } from '../models/storageV1AllowedCluster.js';
+import { StorageV1AllowedMachine } from '../models/storageV1AllowedMachine.js';
 import { StorageV1AllowedNetworkEnvironment } from '../models/storageV1AllowedNetworkEnvironment.js';
 import { StorageV1AllowedNodeProfile } from '../models/storageV1AllowedNodeProfile.js';
 import { StorageV1AllowedNodeType } from '../models/storageV1AllowedNodeType.js';
@@ -39,6 +40,10 @@ export class ManagementV1ProjectSpec {
     * AllowedClusters are target clusters that are allowed to target with environments.
     */
     'allowedClusters'?: Array<StorageV1AllowedCluster>;
+    /**
+    * AllowedMachines restricts which Machines the NodeClaims of this project are placed on. An entry is an exact Machine name (\"metal3.bare-metal-1\") or a provider wildcard (\"metal3.*\"). It only narrows the machines the project\'s tenant may use, and it reserves nothing: a project without the list can still take a listed machine. If unset (nil), all Machines are allowed; an empty list disallows all Machines.
+    */
+    'allowedMachines'?: Array<StorageV1AllowedMachine>;
     /**
     * AllowedNetworkEnvironments restricts which NetworkEnvironments can be referenced by NodeClaims in this project. NetworkEnvironments are cluster scoped and shared across projects, so this is how a project is scoped to a subset of them. Each entry is an exact NetworkEnvironment name (\"shared-vpc\"). If unset (nil), all NetworkEnvironments are allowed; an empty list disallows all NetworkEnvironments.
     */
@@ -96,6 +101,12 @@ export class ManagementV1ProjectSpec {
             "name": "allowedClusters",
             "baseName": "allowedClusters",
             "type": "Array<StorageV1AllowedCluster>",
+            "format": ""
+        },
+        {
+            "name": "allowedMachines",
+            "baseName": "allowedMachines",
+            "type": "Array<StorageV1AllowedMachine>",
             "format": ""
         },
         {
