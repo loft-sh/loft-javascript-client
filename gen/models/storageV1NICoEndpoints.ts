@@ -14,11 +14,10 @@ import { StorageV1ServiceEndpoint } from '../models/storageV1ServiceEndpoint.js'
 
 
 /**
-* NICoEndpoints are the NICo services a provider talks to, each with its own TLS settings.
+* NICoEndpoints are the NICo services a provider talks to.
 */
 export class StorageV1NICoEndpoints {
     'api': StorageV1ServiceEndpoint;
-    'bmcProxy'?: StorageV1ServiceEndpoint;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -26,12 +25,6 @@ export class StorageV1NICoEndpoints {
         {
             "name": "api",
             "baseName": "api",
-            "type": "StorageV1ServiceEndpoint",
-            "format": ""
-        },
-        {
-            "name": "bmcProxy",
-            "baseName": "bmcProxy",
             "type": "StorageV1ServiceEndpoint",
             "format": ""
         }    ];
