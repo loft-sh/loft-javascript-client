@@ -10,27 +10,29 @@
  * Do not edit the class manually.
  */
 
-import { StorageV1NodeProviderValidationTier } from '../models/storageV1NodeProviderValidationTier.js';
 
 
 /**
-* NodeProviderValidation configures the validation tiers of a NodeProvider. A tier is a point in a machine\'s lifecycle where it is validated.
+* AllowedMachine restricts which Machine a project\'s NodeClaims may be placed on.
 */
-export class StorageV1NodeProviderValidation {
-    'preIngestion'?: StorageV1NodeProviderValidationTier;
+export class StorageV1AllowedMachine {
+    /**
+    * Name of the Machine, or \"<provider>.*\" to allow all Machines of the given provider.
+    */
+    'name'?: string;
 
     static readonly discriminator: string | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
         {
-            "name": "preIngestion",
-            "baseName": "preIngestion",
-            "type": "StorageV1NodeProviderValidationTier",
+            "name": "name",
+            "baseName": "name",
+            "type": "string",
             "format": ""
         }    ];
 
     static getAttributeTypeMap() {
-        return StorageV1NodeProviderValidation.attributeTypeMap;
+        return StorageV1AllowedMachine.attributeTypeMap;
     }
 
     public constructor() {

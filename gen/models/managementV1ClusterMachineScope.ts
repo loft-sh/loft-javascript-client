@@ -12,47 +12,44 @@
 
 
 
-/**
-* StorageAccountVendor identifies the vendor tenant behind a StorageAccount.
-*/
-export class StorageV1StorageAccountVendor {
+export class ManagementV1ClusterMachineScope {
     /**
-    * CreatedByPlatform is false for an imported tenant, which the platform never deletes.
+    * Machine is the name of the machine
     */
-    'createdByPlatform'?: boolean;
+    'machine'?: string;
     /**
-    * Name is the vendor-side tenant name.
+    * NodeClaim is the name of the node claim that holds the machine, empty if none
     */
-    'name'?: string;
+    'nodeClaim'?: string;
     /**
-    * UID is the vendor-side tenant identifier.
+    * Project is the name of the project whose node claim holds the machine, empty if none
     */
-    'uid'?: string;
+    'project'?: string;
 
     static readonly discriminator: string | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
         {
-            "name": "createdByPlatform",
-            "baseName": "createdByPlatform",
-            "type": "boolean",
-            "format": ""
-        },
-        {
-            "name": "name",
-            "baseName": "name",
+            "name": "machine",
+            "baseName": "machine",
             "type": "string",
             "format": ""
         },
         {
-            "name": "uid",
-            "baseName": "uid",
+            "name": "nodeClaim",
+            "baseName": "nodeClaim",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "project",
+            "baseName": "project",
             "type": "string",
             "format": ""
         }    ];
 
     static getAttributeTypeMap() {
-        return StorageV1StorageAccountVendor.attributeTypeMap;
+        return ManagementV1ClusterMachineScope.attributeTypeMap;
     }
 
     public constructor() {

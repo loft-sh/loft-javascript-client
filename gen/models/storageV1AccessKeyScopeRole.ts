@@ -18,7 +18,7 @@ export class StorageV1AccessKeyScopeRole {
     */
     'projects'?: Array<string>;
     /**
-    * Role is the name of the role to apply to the access key scope.  Possible enum values:  - `\"agent\"`  - `\"loft-cli\"`  - `\"metrics-reader\"`  - `\"metrics-writer\"`  - `\"network-peer\"`  - `\"vcluster\"`  - `\"workspace\"`
+    * Role is the name of the role to apply to the access key scope.  Possible enum values:  - `\"agent\"`  - `\"loft-cli\"`  - `\"metrics-reader\"`  - `\"metrics-writer\"`  - `\"metricsStamper\"`  - `\"network-peer\"`  - `\"vcluster\"`  - `\"workspace\"`
     */
     'role'?: StorageV1AccessKeyScopeRoleRoleEnum;
     /**
@@ -62,6 +62,7 @@ export enum StorageV1AccessKeyScopeRoleRoleEnum {
     LoftCli = 'loft-cli',
     MetricsReader = 'metrics-reader',
     MetricsWriter = 'metrics-writer',
+    MetricsStamper = 'metricsStamper',
     NetworkPeer = 'network-peer',
     Vcluster = 'vcluster',
     Workspace = 'workspace'
