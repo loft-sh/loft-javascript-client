@@ -11,7 +11,6 @@
  */
 
 import { StorageV1ManagedNodeTypeObjectMeta } from '../models/storageV1ManagedNodeTypeObjectMeta.js';
-import { StorageV1NodeTypeHostValidationProfiles } from '../models/storageV1NodeTypeHostValidationProfiles.js';
 import { StorageV1NodeTypeMachines } from '../models/storageV1NodeTypeMachines.js';
 import { StorageV1NodeTypeOverhead } from '../models/storageV1NodeTypeOverhead.js';
 
@@ -28,7 +27,6 @@ export class StorageV1MachineNodeTypeSpec {
     * DisplayName is the name that should be displayed in the UI
     */
     'displayName'?: string;
-    'hostValidationProfiles'?: StorageV1NodeTypeHostValidationProfiles;
     /**
     * MachineAllocationPolicy selects the machines a tenant\'s NodeClaims of this type may use: Assigned uses only those the tenant owns or was assigned exclusively, OnDemand uses only those no tenant owns or holds, never the tenant\'s own or another tenant\'s. Claims no tenant owns reach unassigned machines either way. Honored by metal3 and nico; externalPlatform node types mirror the remote\'s value. kubevirt ignores it and runs every VM on the cluster\'s shared nodes. Empty falls back to the provider\'s spec.machineAllocationPolicy, then to OnDemand for kubevirt and Assigned for the rest.
     */
@@ -66,12 +64,6 @@ export class StorageV1MachineNodeTypeSpec {
             "name": "displayName",
             "baseName": "displayName",
             "type": "string",
-            "format": ""
-        },
-        {
-            "name": "hostValidationProfiles",
-            "baseName": "hostValidationProfiles",
-            "type": "StorageV1NodeTypeHostValidationProfiles",
             "format": ""
         },
         {
