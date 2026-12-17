@@ -17,17 +17,21 @@
 */
 export class StorageV1StorageAccountIdentities {
     /**
-    * Admin is the vendor tenant\'s administrative identity, which the platform operates with.
+    * Admin is the vendor tenant\'s administrative identity, which the platform operates with. It never reaches a tenant cluster.
     */
     'admin'?: string;
     /**
-    * CSI is the identity tenant clusters mount with.
+    * CSI is the tenant\'s CSI identity, which tenant cluster node plugins log in with: the CSI driver refuses a mount-only one.
     */
     'csi'?: string;
     /**
-    * Mount is the identity machines mount with.
+    * Mount is the mount-only identity machines mount with.
     */
     'mount'?: string;
+    /**
+    * S3 is the tenant\'s S3 identity, which this account mints once a storage of the tenant on the connector offers s3, and reports from the pass that mints it. Its keys stay in the Secret.
+    */
+    's3'?: string;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -47,6 +51,12 @@ export class StorageV1StorageAccountIdentities {
         {
             "name": "mount",
             "baseName": "mount",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "s3",
+            "baseName": "s3",
             "type": "string",
             "format": ""
         }    ];

@@ -11,9 +11,10 @@
  */
 
 import { StorageV1Condition } from '../models/agentstorageV1Condition.js';
+import { StorageV1MachineConsoleStatus } from '../models/storageV1MachineConsoleStatus.js';
 import { StorageV1MachineHardware } from '../models/storageV1MachineHardware.js';
-import { StorageV1MachineHostValidationStatus } from '../models/storageV1MachineHostValidationStatus.js';
 import { StorageV1MachineSystem } from '../models/storageV1MachineSystem.js';
+import { StorageV1MachineValidationStatus } from '../models/storageV1MachineValidationStatus.js';
 
 
 /**
@@ -24,8 +25,8 @@ export class ManagementV1MachineStatus {
     * Conditions holds the sync conditions of the machine.
     */
     'conditions'?: Array<StorageV1Condition>;
+    'console'?: StorageV1MachineConsoleStatus;
     'hardware'?: StorageV1MachineHardware;
-    'hostValidation'?: StorageV1MachineHostValidationStatus;
     /**
     * LastSyncTime is when this state was last confirmed against the provider.
     */
@@ -47,6 +48,7 @@ export class ManagementV1MachineStatus {
     */
     'reason'?: string;
     'system'?: StorageV1MachineSystem;
+    'validation'?: StorageV1MachineValidationStatus;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -58,15 +60,15 @@ export class ManagementV1MachineStatus {
             "format": ""
         },
         {
-            "name": "hardware",
-            "baseName": "hardware",
-            "type": "StorageV1MachineHardware",
+            "name": "console",
+            "baseName": "console",
+            "type": "StorageV1MachineConsoleStatus",
             "format": ""
         },
         {
-            "name": "hostValidation",
-            "baseName": "hostValidation",
-            "type": "StorageV1MachineHostValidationStatus",
+            "name": "hardware",
+            "baseName": "hardware",
+            "type": "StorageV1MachineHardware",
             "format": ""
         },
         {
@@ -103,6 +105,12 @@ export class ManagementV1MachineStatus {
             "name": "system",
             "baseName": "system",
             "type": "StorageV1MachineSystem",
+            "format": ""
+        },
+        {
+            "name": "validation",
+            "baseName": "validation",
+            "type": "StorageV1MachineValidationStatus",
             "format": ""
         }    ];
 

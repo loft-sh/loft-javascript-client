@@ -6,7 +6,7 @@ import { V1SubjectAccessReviewStatus } from "@gen/models/V1SubjectAccessReviewSt
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import Client from "./client"
-import { arrStrict } from "@loft-enterprise/shared"
+import { arr } from "@loft-enterprise/shared"
 
 const REVIEW_URL =
   "http://localhost:8080/kubernetes/management/apis/management.loft.sh/v1/selfsubjectaccessreviews?timeout=180s"
@@ -38,7 +38,7 @@ function stubReviewEndpoint(
       kind: "SelfSubjectAccessReview",
       status: {
         allowed: false,
-        statuses: arrStrict(body.spec?.reviews).map((r) => verdict(r.resourceAttributes)),
+        statuses: arr(body.spec?.reviews).map((r) => verdict(r.resourceAttributes)),
       },
     })
   })
@@ -72,7 +72,7 @@ describe("canIBatch", () => {
     const reviewCounts = fetchMock.mock.calls.map(([, init]) => {
       const body: ManagementV1SelfSubjectAccessReview = JSON.parse(String(init.body))
 
-      return arrStrict(body.spec?.reviews).length
+      return arr(body.spec?.reviews).length
     })
     expect(reviewCounts).toEqual([1024, 1])
     expect(result.val).toEqual([...Array.from({ length: 1024 }, () => false), true])

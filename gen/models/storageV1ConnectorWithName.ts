@@ -33,6 +33,10 @@ export class StorageV1ConnectorWithName {
     'microsoft'?: StorageV1AuthenticationMicrosoft;
     'oidc'?: StorageV1AuthenticationOIDC;
     'saml'?: StorageV1AuthenticationSAML;
+    /**
+    * Tenant binds the connector to the named tenant, so that it signs users in to that tenant rather than to the platform. A user signing in through it for the first time is created in the tenant, and an identity that matches an existing user outside the tenant is refused. Group names in the reserved loft: and system: namespaces are dropped from what the identity provider sends, and the teams created for its groups belong to the tenant. Requires the Multi-Tenancy feature.  The users a connector creates stay in their tenant when this field changes or is removed, since a user\'s tenant cannot change after it is created. To sign them in elsewhere, delete them first.  Read only from the platform configuration. A tenant\'s own authentication configuration shares this type and ignores the field.  Alpha: the field may change in a later release.
+    */
+    'tenant'?: string;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -83,6 +87,12 @@ export class StorageV1ConnectorWithName {
             "name": "saml",
             "baseName": "saml",
             "type": "StorageV1AuthenticationSAML",
+            "format": ""
+        },
+        {
+            "name": "tenant",
+            "baseName": "tenant",
+            "type": "string",
             "format": ""
         }    ];
 

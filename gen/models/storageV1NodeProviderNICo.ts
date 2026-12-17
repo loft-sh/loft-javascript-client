@@ -13,12 +13,14 @@
 import { StorageV1MachineNodeTypeSpec } from '../models/storageV1MachineNodeTypeSpec.js';
 import { StorageV1NICoEndpoints } from '../models/storageV1NICoEndpoints.js';
 import { StorageV1NICoIdentity } from '../models/storageV1NICoIdentity.js';
+import { StorageV1NodeProviderClusterRef } from '../models/storageV1NodeProviderClusterRef.js';
 
 
 /**
 * NodeProviderNICo configures a node provider backed by the NVIDIA Infra Controller (NICo) REST API. Platform workloads use the provider org. Tenant workloads use an org named after their Tenant; the platform owns the tenant-org namespace of this NICo instance.
 */
 export class StorageV1NodeProviderNICo {
+    'clusterRef'?: StorageV1NodeProviderClusterRef;
     /**
     * Deprecated: use endpoints.api.url. Read only while endpoints is unset.
     */
@@ -53,6 +55,12 @@ export class StorageV1NodeProviderNICo {
     static readonly discriminator: string | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
+        {
+            "name": "clusterRef",
+            "baseName": "clusterRef",
+            "type": "StorageV1NodeProviderClusterRef",
+            "format": ""
+        },
         {
             "name": "endpoint",
             "baseName": "endpoint",

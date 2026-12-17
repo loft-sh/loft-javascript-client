@@ -11,6 +11,7 @@
  */
 
 import { StorageV1NodeProviderNICoBMCProxyStatus } from '../models/storageV1NodeProviderNICoBMCProxyStatus.js';
+import { StorageV1NodeProviderNICoSSHConsoleStatus } from '../models/storageV1NodeProviderNICoSSHConsoleStatus.js';
 
 
 /**
@@ -18,6 +19,7 @@ import { StorageV1NodeProviderNICoBMCProxyStatus } from '../models/storageV1Node
 */
 export class StorageV1NodeProviderNICoStatus {
     'bmcProxy'?: StorageV1NodeProviderNICoBMCProxyStatus;
+    'sshConsole'?: StorageV1NodeProviderNICoSSHConsoleStatus;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -26,6 +28,12 @@ export class StorageV1NodeProviderNICoStatus {
             "name": "bmcProxy",
             "baseName": "bmcProxy",
             "type": "StorageV1NodeProviderNICoBMCProxyStatus",
+            "format": ""
+        },
+        {
+            "name": "sshConsole",
+            "baseName": "sshConsole",
+            "type": "StorageV1NodeProviderNICoSSHConsoleStatus",
             "format": ""
         }    ];
 

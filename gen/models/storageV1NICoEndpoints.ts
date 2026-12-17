@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 
+import { StorageV1NICoSSHConsoleEndpoint } from '../models/storageV1NICoSSHConsoleEndpoint.js';
 import { StorageV1ServiceEndpoint } from '../models/storageV1ServiceEndpoint.js';
 
 
@@ -19,6 +20,7 @@ import { StorageV1ServiceEndpoint } from '../models/storageV1ServiceEndpoint.js'
 export class StorageV1NICoEndpoints {
     'api': StorageV1ServiceEndpoint;
     'bmcProxy'?: StorageV1ServiceEndpoint;
+    'sshConsole'?: StorageV1NICoSSHConsoleEndpoint;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -33,6 +35,12 @@ export class StorageV1NICoEndpoints {
             "name": "bmcProxy",
             "baseName": "bmcProxy",
             "type": "StorageV1ServiceEndpoint",
+            "format": ""
+        },
+        {
+            "name": "sshConsole",
+            "baseName": "sshConsole",
+            "type": "StorageV1NICoSSHConsoleEndpoint",
             "format": ""
         }    ];
 

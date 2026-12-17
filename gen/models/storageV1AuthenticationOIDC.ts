@@ -82,7 +82,7 @@ export class StorageV1AuthenticationOIDC {
     */
     'scopes'?: Array<string>;
     /**
-    * Type of the OIDC to show in the UI. Only for displaying purposes
+    * Type of the OIDC provider. Enables provider-specific behavior for supported providers, for example \"cognito\" for Amazon Cognito.
     */
     'type'?: string;
     /**
