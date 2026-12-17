@@ -13,31 +13,21 @@
 
 
 /**
-* ServiceEndpoint is how the platform reaches one HTTP service: where it lives, and how its server certificate is verified. Nothing about it is specific to a provider.
+* ServiceEndpoint is how the platform reaches one HTTP service.
 */
 export class StorageV1ServiceEndpoint {
     /**
-    * CABundle is the PEM encoded CA bundle that issued the service\'s server certificate. Empty means the system roots are used. Each endpoint carries its own, because the services one provider talks to are not necessarily issued by the same CA. Refused together with insecureSkipTLSVerify, which already trusts anything.
-    */
-    'caBundle'?: string;
-    /**
-    * InsecureSkipTLSVerify disables verification of this service\'s server certificate. Intended for development and test only. Refused together with caBundle, which it would make useless.
+    * InsecureSkipTLSVerify disables verification of the service\'s server certificate. Intended for development and test only.
     */
     'insecureSkipTLSVerify'?: boolean;
     /**
-    * URL is the base URL of the service, carrying a scheme, a host and an optional port.
+    * URL is the base URL of the service: a scheme, a host and an optional port.
     */
     'url': string;
 
     static readonly discriminator: string | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
-        {
-            "name": "caBundle",
-            "baseName": "caBundle",
-            "type": "string",
-            "format": "byte"
-        },
         {
             "name": "insecureSkipTLSVerify",
             "baseName": "insecureSkipTLSVerify",
