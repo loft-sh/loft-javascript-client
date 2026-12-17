@@ -10,50 +10,46 @@
  * Do not edit the class manually.
  */
 
-import { StorageV1StackUIFormGroup } from '../models/storageV1StackUIFormGroup.js';
 
 
-/**
-* StackViewForm is a spec form: the schema, the declared groups and the data to start from.
-*/
-export class ManagementV1StackViewForm {
+export class ManagementV1ClusterMachineScope {
     /**
-    * Data is the current spec for an edit, as JSON.
+    * Machine is the name of the machine
     */
-    'data'?: string;
+    'machine'?: string;
     /**
-    * Groups are the declared groups. Without them, a client shows every field in schema order.
+    * NodeClaim is the name of the node claim that holds the machine, empty if none
     */
-    'groups'?: Array<StorageV1StackUIFormGroup>;
+    'nodeClaim'?: string;
     /**
-    * Schema is the JSON Schema of the spec, as JSON.
+    * Project is the name of the project whose node claim holds the machine, empty if none
     */
-    'schema': string;
+    'project'?: string;
 
     static readonly discriminator: string | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
         {
-            "name": "data",
-            "baseName": "data",
+            "name": "machine",
+            "baseName": "machine",
             "type": "string",
             "format": ""
         },
         {
-            "name": "groups",
-            "baseName": "groups",
-            "type": "Array<StorageV1StackUIFormGroup>",
+            "name": "nodeClaim",
+            "baseName": "nodeClaim",
+            "type": "string",
             "format": ""
         },
         {
-            "name": "schema",
-            "baseName": "schema",
+            "name": "project",
+            "baseName": "project",
             "type": "string",
             "format": ""
         }    ];
 
     static getAttributeTypeMap() {
-        return ManagementV1StackViewForm.attributeTypeMap;
+        return ManagementV1ClusterMachineScope.attributeTypeMap;
     }
 
     public constructor() {

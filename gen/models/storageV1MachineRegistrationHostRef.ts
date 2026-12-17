@@ -13,29 +13,29 @@
 
 
 /**
-* StorageAccountVendor identifies the vendor tenant behind a StorageAccount.
+* MachineRegistrationHostRef locates the host the platform writes for a registered machine.
 */
-export class StorageV1StorageAccountVendor {
+export class StorageV1MachineRegistrationHostRef {
     /**
-    * CreatedByPlatform is false for an imported tenant, which the platform never deletes.
+    * Cluster is the cluster the host is written to.
     */
-    'createdByPlatform'?: boolean;
+    'cluster': string;
     /**
-    * Name is the vendor-side tenant name.
+    * Name is the name of the host.
     */
-    'name'?: string;
+    'name': string;
     /**
-    * UID is the vendor-side tenant identifier.
+    * Namespace is the namespace of the host.
     */
-    'uid'?: string;
+    'namespace': string;
 
     static readonly discriminator: string | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
         {
-            "name": "createdByPlatform",
-            "baseName": "createdByPlatform",
-            "type": "boolean",
+            "name": "cluster",
+            "baseName": "cluster",
+            "type": "string",
             "format": ""
         },
         {
@@ -45,14 +45,14 @@ export class StorageV1StorageAccountVendor {
             "format": ""
         },
         {
-            "name": "uid",
-            "baseName": "uid",
+            "name": "namespace",
+            "baseName": "namespace",
             "type": "string",
             "format": ""
         }    ];
 
     static getAttributeTypeMap() {
-        return StorageV1StorageAccountVendor.attributeTypeMap;
+        return StorageV1MachineRegistrationHostRef.attributeTypeMap;
     }
 
     public constructor() {

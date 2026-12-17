@@ -10,39 +10,34 @@
  * Do not edit the class manually.
  */
 
+import { StorageV1MachineRegistrationBMC } from '../models/storageV1MachineRegistrationBMC.js';
 
 
 /**
-* NodeProviderValidationVirtualClusterRef references a tenant cluster by name and project.
+* MachineRegistrationBMCs lists a machine\'s BMCs.
 */
-export class StorageV1NodeProviderValidationVirtualClusterRef {
-    /**
-    * Name is the name of the tenant cluster.
-    */
-    'name': string;
-    /**
-    * Project is the project the tenant cluster lives in.
-    */
-    'project': string;
+export class StorageV1MachineRegistrationBMCs {
+    'dpu'?: StorageV1MachineRegistrationBMC;
+    'host': StorageV1MachineRegistrationBMC;
 
     static readonly discriminator: string | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
         {
-            "name": "name",
-            "baseName": "name",
-            "type": "string",
+            "name": "dpu",
+            "baseName": "dpu",
+            "type": "StorageV1MachineRegistrationBMC",
             "format": ""
         },
         {
-            "name": "project",
-            "baseName": "project",
-            "type": "string",
+            "name": "host",
+            "baseName": "host",
+            "type": "StorageV1MachineRegistrationBMC",
             "format": ""
         }    ];
 
     static getAttributeTypeMap() {
-        return StorageV1NodeProviderValidationVirtualClusterRef.attributeTypeMap;
+        return StorageV1MachineRegistrationBMCs.attributeTypeMap;
     }
 
     public constructor() {

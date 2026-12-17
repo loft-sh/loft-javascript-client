@@ -10,10 +10,11 @@
  * Do not edit the class manually.
  */
 
+import { StorageV1MachineRegistrationSpec } from '../models/storageV1MachineRegistrationSpec.js';
 
 
 /**
-* MachineSpec holds the mirror\'s identity.
+* MachineSpec holds the machine\'s identity and registration.
 */
 export class ManagementV1MachineSpec {
     /**
@@ -24,6 +25,7 @@ export class ManagementV1MachineSpec {
     * ProviderRef is the NodeProvider whose inventory this machine mirrors.
     */
     'providerRef'?: string;
+    'registration'?: StorageV1MachineRegistrationSpec;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -38,6 +40,12 @@ export class ManagementV1MachineSpec {
             "name": "providerRef",
             "baseName": "providerRef",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "registration",
+            "baseName": "registration",
+            "type": "StorageV1MachineRegistrationSpec",
             "format": ""
         }    ];
 

@@ -13,36 +13,26 @@
 
 
 /**
-* StackUIFormGroup is one titled group of form fields.
+* MachineRegistrationMetal3 holds metal3-only host settings.
 */
-export class StorageV1StackUIFormGroup {
+export class StorageV1MachineRegistrationMetal3 {
     /**
-    * Fields are dotted paths under spec, for example \"warmPoolRef.name\".
+    * BareMetalHost is laid over the BareMetalHost spec the platform writes. Only automatedCleaningMode, rootDeviceHints, bootMode, architecture and description are accepted; set bmcs.host.disableCertificateVerification instead of bmc.disableCertificateVerification.
     */
-    'fields': Array<string>;
-    /**
-    * Label is the group heading.
-    */
-    'label': string;
+    'bareMetalHost'?: any;
 
     static readonly discriminator: string | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
         {
-            "name": "fields",
-            "baseName": "fields",
-            "type": "Array<string>",
-            "format": ""
-        },
-        {
-            "name": "label",
-            "baseName": "label",
-            "type": "string",
+            "name": "bareMetalHost",
+            "baseName": "bareMetalHost",
+            "type": "any",
             "format": ""
         }    ];
 
     static getAttributeTypeMap() {
-        return StorageV1StackUIFormGroup.attributeTypeMap;
+        return StorageV1MachineRegistrationMetal3.attributeTypeMap;
     }
 
     public constructor() {

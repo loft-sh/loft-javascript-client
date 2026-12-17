@@ -13,26 +13,36 @@
 
 
 /**
-* StorageVolumeApplied holds the vendor document last written.
+* MachineRegistrationMetadata is the metadata the platform sets on the host.
 */
-export class StorageV1StorageVolumeApplied {
+export class StorageV1MachineRegistrationMetadata {
     /**
-    * Volume is the volume document as written, platform-owned keys included.
+    * Annotations are set on the host.
     */
-    'volume'?: any;
+    'annotations'?: { [key: string]: string; };
+    /**
+    * Labels are set on the host.
+    */
+    'labels'?: { [key: string]: string; };
 
     static readonly discriminator: string | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
         {
-            "name": "volume",
-            "baseName": "volume",
-            "type": "any",
+            "name": "annotations",
+            "baseName": "annotations",
+            "type": "{ [key: string]: string; }",
+            "format": ""
+        },
+        {
+            "name": "labels",
+            "baseName": "labels",
+            "type": "{ [key: string]: string; }",
             "format": ""
         }    ];
 
     static getAttributeTypeMap() {
-        return StorageV1StorageVolumeApplied.attributeTypeMap;
+        return StorageV1MachineRegistrationMetadata.attributeTypeMap;
     }
 
     public constructor() {

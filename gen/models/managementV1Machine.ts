@@ -16,7 +16,7 @@ import { V1ObjectMeta } from '../models/V1ObjectMeta.js';
 
 
 /**
-* Machine is a read-only mirror of one physical machine in a bare metal provider\'s inventory. Managed exclusively by the platform\'s inventory sync.
+* Machine is one physical machine in a bare metal provider\'s inventory, mirrored by the platform\'s inventory sync or registered by a platform admin through spec.registration.
 */
 export class ManagementV1Machine {
     /**

@@ -14,6 +14,7 @@ import {ManagementV1ClusterAccessKey} from "./models/managementV1ClusterAccessKe
 import {ManagementV1ClusterAccess} from "./models/managementV1ClusterAccess"
 import {ManagementV1ClusterAgentConfig} from "./models/managementV1ClusterAgentConfig"
 import {ManagementV1ClusterDomain} from "./models/managementV1ClusterDomain"
+import {ManagementV1ClusterMachineScopes} from "./models/managementV1ClusterMachineScopes"
 import {ManagementV1ClusterMemberAccess} from "./models/managementV1ClusterMemberAccess"
 import {ManagementV1ClusterMembers} from "./models/managementV1ClusterMembers"
 import {ManagementV1ClusterReset} from "./models/managementV1ClusterReset"
@@ -26,7 +27,6 @@ import {ManagementV1DatabaseConnector} from "./models/managementV1DatabaseConnec
 import {ManagementV1DirectClusterEndpointToken} from "./models/managementV1DirectClusterEndpointToken"
 import {ManagementV1Event} from "./models/managementV1Event"
 import {ManagementV1Feature} from "./models/managementV1Feature"
-import {ManagementV1HostValidationProfile} from "./models/managementV1HostValidationProfile"
 import {ManagementV1IngressAuthToken} from "./models/managementV1IngressAuthToken"
 import {ManagementV1Kiosk} from "./models/managementV1Kiosk"
 import {ManagementV1LicenseRequest} from "./models/managementV1LicenseRequest"
@@ -67,12 +67,8 @@ import {ManagementV1Self} from "./models/managementV1Self"
 import {ManagementV1SpaceInstance} from "./models/managementV1SpaceInstance"
 import {ManagementV1SpaceTemplate} from "./models/managementV1SpaceTemplate"
 import {ManagementV1StackInstanceOutputs} from "./models/managementV1StackInstanceOutputs"
-import {ManagementV1StackInstanceView} from "./models/managementV1StackInstanceView"
 import {ManagementV1StackInstance} from "./models/managementV1StackInstance"
 import {ManagementV1StackTemplate} from "./models/managementV1StackTemplate"
-import {ManagementV1StorageAccount} from "./models/managementV1StorageAccount"
-import {ManagementV1StorageProfile} from "./models/managementV1StorageProfile"
-import {ManagementV1StorageVolume} from "./models/managementV1StorageVolume"
 import {ManagementV1SubjectAccessReview} from "./models/managementV1SubjectAccessReview"
 import {ManagementV1TeamAccessKeys} from "./models/managementV1TeamAccessKeys"
 import {ManagementV1TeamClusters} from "./models/managementV1TeamClusters"
@@ -123,6 +119,7 @@ export type TGenResources = {
   ManagementV1ClusterAccessKey: GroupVersionResource<ManagementV1ClusterAccessKey>
   ManagementV1ClusterAgentConfig: GroupVersionResource<ManagementV1ClusterAgentConfig>
   ManagementV1ClusterDomain: GroupVersionResource<ManagementV1ClusterDomain>
+  ManagementV1ClusterMachineScopes: GroupVersionResource<ManagementV1ClusterMachineScopes>
   ManagementV1ClusterMemberAccess: GroupVersionResource<ManagementV1ClusterMemberAccess>
   ManagementV1ClusterMembers: GroupVersionResource<ManagementV1ClusterMembers>
   ManagementV1ClusterReset: GroupVersionResource<ManagementV1ClusterReset>
@@ -134,7 +131,6 @@ export type TGenResources = {
   ManagementV1DirectClusterEndpointToken: GroupVersionResource<ManagementV1DirectClusterEndpointToken>
   ManagementV1Event: GroupVersionResource<ManagementV1Event>
   ManagementV1Feature: GroupVersionResource<ManagementV1Feature>
-  ManagementV1HostValidationProfile: GroupVersionResource<ManagementV1HostValidationProfile>
   ManagementV1IngressAuthToken: GroupVersionResource<ManagementV1IngressAuthToken>
   ManagementV1Kiosk: GroupVersionResource<ManagementV1Kiosk>
   ManagementV1License: GroupVersionResource<ManagementV1License>
@@ -176,11 +172,7 @@ export type TGenResources = {
   ManagementV1SpaceTemplate: GroupVersionResource<ManagementV1SpaceTemplate>
   ManagementV1StackInstance: GroupVersionResource<ManagementV1StackInstance>
   ManagementV1StackInstanceOutputs: GroupVersionResource<ManagementV1StackInstanceOutputs>
-  ManagementV1StackInstanceView: GroupVersionResource<ManagementV1StackInstanceView>
   ManagementV1StackTemplate: GroupVersionResource<ManagementV1StackTemplate>
-  ManagementV1StorageAccount: GroupVersionResource<ManagementV1StorageAccount>
-  ManagementV1StorageProfile: GroupVersionResource<ManagementV1StorageProfile>
-  ManagementV1StorageVolume: GroupVersionResource<ManagementV1StorageVolume>
   ManagementV1SubjectAccessReview: GroupVersionResource<ManagementV1SubjectAccessReview>
   ManagementV1Team: GroupVersionResource<ManagementV1Team>
   ManagementV1TeamAccessKeys: GroupVersionResource<ManagementV1TeamAccessKeys>
@@ -337,6 +329,14 @@ export const GenResources: TGenResources = {
     namespaced: false,
     kind: "ClusterDomain",
   },
+  ManagementV1ClusterMachineScopes: {
+    group: "management.loft.sh",
+    version: "v1",
+    resource: "clusters",
+    subResource: "machinescopes",
+    namespaced: false,
+    kind: "ClusterMachineScopes",
+  },
   ManagementV1ClusterMemberAccess: {
     group: "management.loft.sh",
     version: "v1",
@@ -424,14 +424,6 @@ export const GenResources: TGenResources = {
     subResource: "",
     namespaced: false,
     kind: "Feature",
-  },
-  ManagementV1HostValidationProfile: {
-    group: "management.loft.sh",
-    version: "v1",
-    resource: "hostvalidationprofiles",
-    subResource: "",
-    namespaced: false,
-    kind: "HostValidationProfile",
   },
   ManagementV1IngressAuthToken: {
     group: "management.loft.sh",
@@ -761,14 +753,6 @@ export const GenResources: TGenResources = {
     namespaced: true,
     kind: "StackInstanceOutputs",
   },
-  ManagementV1StackInstanceView: {
-    group: "management.loft.sh",
-    version: "v1",
-    resource: "stackinstances",
-    subResource: "view",
-    namespaced: true,
-    kind: "StackInstanceView",
-  },
   ManagementV1StackTemplate: {
     group: "management.loft.sh",
     version: "v1",
@@ -776,30 +760,6 @@ export const GenResources: TGenResources = {
     subResource: "",
     namespaced: false,
     kind: "StackTemplate",
-  },
-  ManagementV1StorageAccount: {
-    group: "management.loft.sh",
-    version: "v1",
-    resource: "storageaccounts",
-    subResource: "",
-    namespaced: false,
-    kind: "StorageAccount",
-  },
-  ManagementV1StorageProfile: {
-    group: "management.loft.sh",
-    version: "v1",
-    resource: "storageprofiles",
-    subResource: "",
-    namespaced: false,
-    kind: "StorageProfile",
-  },
-  ManagementV1StorageVolume: {
-    group: "management.loft.sh",
-    version: "v1",
-    resource: "storagevolumes",
-    subResource: "",
-    namespaced: false,
-    kind: "StorageVolume",
   },
   ManagementV1SubjectAccessReview: {
     group: "management.loft.sh",
