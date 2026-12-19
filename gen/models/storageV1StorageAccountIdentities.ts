@@ -17,15 +17,15 @@
 */
 export class StorageV1StorageAccountIdentities {
     /**
-    * Admin is the vendor tenant\'s administrative identity, which the platform operates with.
+    * Admin is the vendor tenant\'s administrative identity, which the platform operates with. It never reaches a tenant cluster.
     */
     'admin'?: string;
     /**
-    * CSI is the identity tenant clusters mount with.
+    * CSI is the tenant\'s CSI identity, which tenant cluster node plugins log in with: the CSI driver refuses a mount-only one.
     */
     'csi'?: string;
     /**
-    * Mount is the identity machines mount with.
+    * Mount is the mount-only identity machines mount with.
     */
     'mount'?: string;
 

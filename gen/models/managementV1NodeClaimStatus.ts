@@ -11,6 +11,7 @@
  */
 
 import { StorageV1Condition } from '../models/agentstorageV1Condition.js';
+import { StorageV1NodeClaimNVLinkStatus } from '../models/storageV1NodeClaimNVLinkStatus.js';
 import { StorageV1NodeClaimPower } from '../models/storageV1NodeClaimPower.js';
 
 
@@ -23,6 +24,7 @@ export class ManagementV1NodeClaimStatus {
     * Message describes the reason in human-readable form
     */
     'message'?: string;
+    'nvLink'?: StorageV1NodeClaimNVLinkStatus;
     /**
     * Phase is the current lifecycle phase of the NodeClaim.
     */
@@ -46,6 +48,12 @@ export class ManagementV1NodeClaimStatus {
             "name": "message",
             "baseName": "message",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "nvLink",
+            "baseName": "nvLink",
+            "type": "StorageV1NodeClaimNVLinkStatus",
             "format": ""
         },
         {

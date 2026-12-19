@@ -24,11 +24,13 @@ import {
 
 import { IronicNode, IronicNodeAbort } from "./ironicnode"
 import { Metal3BMCConsole, Metal3BMCRedfish } from "./metal3bmc"
+import { SerialConsole } from "./serialconsole"
 import { ThirdPartyResources, ThirdPartyResourcesList } from "./third-party/third-party-resources"
 import {
   APIExtensionsGroup,
   APIExtensionsVersion,
   GroupVersionResource,
+  LoftSchemeGroup,
   LoftSchemeGroupCluster,
   LoftSchemeVersion,
   LoftSchemeVersionCluster,
@@ -41,6 +43,8 @@ export const Resources: {
   ClusterV1IronicNodeAbort: GroupVersionResource<IronicNodeAbort>
   ClusterV1Metal3BMCRedfish: GroupVersionResource<Metal3BMCRedfish>
   ClusterV1Metal3BMCConsole: GroupVersionResource<Metal3BMCConsole>
+  ManagementV1MachineConsole: GroupVersionResource<SerialConsole>
+  ManagementV1NodeClaimConsole: GroupVersionResource<SerialConsole>
   CustomResourceDefinition: GroupVersionResource<V1CustomResourceDefinition>
   StorageV1ClusterQuota: GroupVersionResource<StorageV1ClusterQuota>
   StorageV1AccessKey: GroupVersionResource<StorageV1AccessKey>
@@ -104,6 +108,23 @@ export const Resources: {
     resource: "metal3bmcs",
     subResource: "console",
     kind: "Metal3BMCConsole",
+    namespaced: true,
+  },
+  // The serial console of a Machine or a NodeClaim, opened by the management API whatever the
+  // provider. Connect-only, like pods/exec, so the generator lists neither.
+  ManagementV1MachineConsole: {
+    group: LoftSchemeGroup,
+    version: LoftSchemeVersion,
+    resource: "machines",
+    subResource: "console",
+    kind: "MachineConsole",
+  },
+  ManagementV1NodeClaimConsole: {
+    group: LoftSchemeGroup,
+    version: LoftSchemeVersion,
+    resource: "nodeclaims",
+    subResource: "console",
+    kind: "NodeClaimConsole",
     namespaced: true,
   },
   CustomResourceDefinition: {

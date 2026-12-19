@@ -11,6 +11,8 @@
  */
 
 import { StorageV1NodeProviderNICoBMCProxyStatus } from '../models/storageV1NodeProviderNICoBMCProxyStatus.js';
+import { StorageV1NodeProviderNICoNVLinkDomain } from '../models/storageV1NodeProviderNICoNVLinkDomain.js';
+import { StorageV1NodeProviderNICoSSHConsoleStatus } from '../models/storageV1NodeProviderNICoSSHConsoleStatus.js';
 
 
 /**
@@ -18,6 +20,11 @@ import { StorageV1NodeProviderNICoBMCProxyStatus } from '../models/storageV1Node
 */
 export class StorageV1NodeProviderNICoStatus {
     'bmcProxy'?: StorageV1NodeProviderNICoBMCProxyStatus;
+    /**
+    * NVLinkDomains is the NVLink domain inventory of the provider\'s site, one entry per domain key. It is only published when the site reports NVLink partitioning and Flow.
+    */
+    'nvLinkDomains'?: Array<StorageV1NodeProviderNICoNVLinkDomain>;
+    'sshConsole'?: StorageV1NodeProviderNICoSSHConsoleStatus;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -26,6 +33,18 @@ export class StorageV1NodeProviderNICoStatus {
             "name": "bmcProxy",
             "baseName": "bmcProxy",
             "type": "StorageV1NodeProviderNICoBMCProxyStatus",
+            "format": ""
+        },
+        {
+            "name": "nvLinkDomains",
+            "baseName": "nvLinkDomains",
+            "type": "Array<StorageV1NodeProviderNICoNVLinkDomain>",
+            "format": ""
+        },
+        {
+            "name": "sshConsole",
+            "baseName": "sshConsole",
+            "type": "StorageV1NodeProviderNICoSSHConsoleStatus",
             "format": ""
         }    ];
 
