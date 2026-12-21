@@ -28,6 +28,10 @@ export class ManagementV1StorageVolumeSpec {
     */
     'displayName'?: string;
     /**
+    * Encrypted creates the volume encrypted at rest. On WEKA the client encrypts on the host and a KMS has to wrap the key; without one the storage is refused. It wins over an encrypted key in the vendor section, and the two have to agree at creation. Set at creation only: a later change is reported by the Synced condition and never applied.
+    */
+    'encrypted'?: boolean;
+    /**
     * Import adopts a volume that exists already instead of creating it, and creates the tenant\'s StorageAccount in import mode when it does not exist yet. The platform never deletes what it did not create.
     */
     '_import'?: boolean;
@@ -55,6 +59,12 @@ export class ManagementV1StorageVolumeSpec {
             "name": "displayName",
             "baseName": "displayName",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "encrypted",
+            "baseName": "encrypted",
+            "type": "boolean",
             "format": ""
         },
         {

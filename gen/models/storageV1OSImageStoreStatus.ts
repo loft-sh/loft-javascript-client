@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 
+import { StorageV1OSImageHashes } from '../models/storageV1OSImageHashes.js';
 
 
 /**
@@ -17,9 +18,10 @@
 */
 export class StorageV1OSImageStoreStatus {
     /**
-    * Checksum is the sha256 the client declared at finalize. It is recorded for consumers such as Ironic rather than verified, since S3 has no whole-file hash for a multipart object.
+    * Checksum is the sha256 of images uploaded on 5.0. Deprecated: use Checksums.SHA256.
     */
     'checksum'?: string;
+    'checksums'?: StorageV1OSImageHashes;
     /**
     * Location is the object key in the bucket.
     */
@@ -36,6 +38,12 @@ export class StorageV1OSImageStoreStatus {
             "name": "checksum",
             "baseName": "checksum",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "checksums",
+            "baseName": "checksums",
+            "type": "StorageV1OSImageHashes",
             "format": ""
         },
         {

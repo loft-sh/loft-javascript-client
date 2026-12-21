@@ -13,6 +13,7 @@
 import { StorageV1Condition } from '../models/agentstorageV1Condition.js';
 import { StorageV1StorageVolumeApplied } from '../models/storageV1StorageVolumeApplied.js';
 import { StorageV1StorageVolumeCapacity } from '../models/storageV1StorageVolumeCapacity.js';
+import { StorageV1StorageVolumeUser } from '../models/storageV1StorageVolumeUser.js';
 import { StorageV1StorageVolumeVendor } from '../models/storageV1StorageVolumeVendor.js';
 
 
@@ -31,6 +32,10 @@ export class ManagementV1StorageVolumeStatus {
     * CredentialsSecret names the Secret in the platform namespace that holds the vendor tenant\'s administrative, CSI and mount identities. It belongs to the StorageAccount and is shared by the StorageVolumes of one tenant on one storage system.
     */
     'credentialsSecret'?: string;
+    /**
+    * Encrypted is whether the vendor reports the volume as encrypted at rest.
+    */
+    'encrypted'?: boolean;
     /**
     * Message is a human readable message for the phase.
     */
@@ -51,6 +56,14 @@ export class ManagementV1StorageVolumeStatus {
     * StorageAccount names the StorageAccount that owns the vendor tenant and identities the storage lives in.
     */
     'storageAccount'?: string;
+    /**
+    * UsedBy lists the clusters the storage is delivered to, written by the platform from what each cluster\'s storage stack delivers. A tenant reads only the clusters it can see, and at most the first 100 of them.
+    */
+    'usedBy'?: Array<StorageV1StorageVolumeUser>;
+    /**
+    * UsedByCount is how many consumers usedBy holds before it is cut to 100 entries.
+    */
+    'usedByCount'?: number;
     'volume'?: StorageV1StorageVolumeVendor;
 
     static readonly discriminator: string | undefined = undefined;
@@ -87,6 +100,12 @@ export class ManagementV1StorageVolumeStatus {
             "format": ""
         },
         {
+            "name": "encrypted",
+            "baseName": "encrypted",
+            "type": "boolean",
+            "format": ""
+        },
+        {
             "name": "message",
             "baseName": "message",
             "type": "string",
@@ -115,6 +134,18 @@ export class ManagementV1StorageVolumeStatus {
             "baseName": "storageAccount",
             "type": "string",
             "format": ""
+        },
+        {
+            "name": "usedBy",
+            "baseName": "usedBy",
+            "type": "Array<StorageV1StorageVolumeUser>",
+            "format": ""
+        },
+        {
+            "name": "usedByCount",
+            "baseName": "usedByCount",
+            "type": "number",
+            "format": "int32"
         },
         {
             "name": "volume",
