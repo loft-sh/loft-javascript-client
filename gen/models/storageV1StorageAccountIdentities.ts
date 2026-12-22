@@ -28,6 +28,10 @@ export class StorageV1StorageAccountIdentities {
     * Mount is the mount-only identity machines mount with.
     */
     'mount'?: string;
+    /**
+    * S3 is the tenant\'s S3 identity, which this account mints once a storage of the tenant on the connector offers s3, and reports from the pass that mints it. Its keys stay in the Secret.
+    */
+    's3'?: string;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -47,6 +51,12 @@ export class StorageV1StorageAccountIdentities {
         {
             "name": "mount",
             "baseName": "mount",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "s3",
+            "baseName": "s3",
             "type": "string",
             "format": ""
         }    ];

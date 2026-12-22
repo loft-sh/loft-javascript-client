@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 
+import { StorageV1MachineGroupValidationStatus } from '../models/storageV1MachineGroupValidationStatus.js';
 import { StorageV1MachineInBandValidationStatus } from '../models/storageV1MachineInBandValidationStatus.js';
 import { StorageV1MachineOutOfBandValidationStatus } from '../models/storageV1MachineOutOfBandValidationStatus.js';
 
@@ -18,12 +19,19 @@ import { StorageV1MachineOutOfBandValidationStatus } from '../models/storageV1Ma
 * MachineValidationStatus holds the results of a machine\'s validation: the in-band attempt, which runs a workload on the machine, and the last check against its machine validation profiles, which reads its BMC without running anything on it.
 */
 export class StorageV1MachineValidationStatus {
+    'group'?: StorageV1MachineGroupValidationStatus;
     'inBand'?: StorageV1MachineInBandValidationStatus;
     'outOfBand'?: StorageV1MachineOutOfBandValidationStatus;
 
     static readonly discriminator: string | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
+        {
+            "name": "group",
+            "baseName": "group",
+            "type": "StorageV1MachineGroupValidationStatus",
+            "format": ""
+        },
         {
             "name": "inBand",
             "baseName": "inBand",

@@ -12,27 +12,31 @@
 
 
 
-/**
-* NodeClaimNVLinkStatus is the observed NVLink state of a claimed machine.
-*/
-export class StorageV1NodeClaimNVLinkStatus {
+export class ManagementV1NodeProviderNICoCapacityQuota {
+    'limit': number;
     /**
-    * DomainUUID is the NVLink domain UUID the provider reports for the machine\'s GPUs.
+    * Used is the number of NodeClaims that count against the quota, as a create counts them.
     */
-    'domainUUID'?: string;
+    'used': number;
 
     static readonly discriminator: string | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
         {
-            "name": "domainUUID",
-            "baseName": "domainUUID",
-            "type": "string",
-            "format": ""
+            "name": "limit",
+            "baseName": "limit",
+            "type": "number",
+            "format": "int32"
+        },
+        {
+            "name": "used",
+            "baseName": "used",
+            "type": "number",
+            "format": "int32"
         }    ];
 
     static getAttributeTypeMap() {
-        return StorageV1NodeClaimNVLinkStatus.attributeTypeMap;
+        return ManagementV1NodeProviderNICoCapacityQuota.attributeTypeMap;
     }
 
     public constructor() {

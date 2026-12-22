@@ -13,46 +13,36 @@
 
 
 /**
-* NodeProviderNICoNVLinkDomain counts the machines of one NVLink domain.
+* MachineValidationProfileGroup says how the selected machines of one node provider form groups.
 */
-export class StorageV1NodeProviderNICoNVLinkDomain {
+export class StorageV1MachineValidationProfileGroup {
     /**
-    * Free is the number of machines in the domain that no NodeClaim holds.
+    * ExpectedMachineCount is how many machines of a group have to pass before the group is complete.
     */
-    'free': number;
+    'expectedMachineCount': number;
     /**
-    * Key is the opaque domain key that machines of this domain carry in the nico.vcluster.com/nvlink-domain label.
+    * LabelKey is the machine label whose value names the machine\'s group, such as a rack. A machine without a value is never held for a group.
     */
-    'key': string;
-    /**
-    * Machines is the number of machines in the domain.
-    */
-    'machines': number;
+    'labelKey': string;
 
     static readonly discriminator: string | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
         {
-            "name": "free",
-            "baseName": "free",
+            "name": "expectedMachineCount",
+            "baseName": "expectedMachineCount",
             "type": "number",
             "format": "int32"
         },
         {
-            "name": "key",
-            "baseName": "key",
+            "name": "labelKey",
+            "baseName": "labelKey",
             "type": "string",
             "format": ""
-        },
-        {
-            "name": "machines",
-            "baseName": "machines",
-            "type": "number",
-            "format": "int32"
         }    ];
 
     static getAttributeTypeMap() {
-        return StorageV1NodeProviderNICoNVLinkDomain.attributeTypeMap;
+        return StorageV1MachineValidationProfileGroup.attributeTypeMap;
     }
 
     public constructor() {

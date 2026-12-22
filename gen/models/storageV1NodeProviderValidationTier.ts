@@ -22,6 +22,10 @@ export class StorageV1NodeProviderValidationTier {
     */
     'certificationPollInterval'?: string;
     /**
+    * GroupWaitTimeout is how long a group of machines, such as a rack, waits to become complete, counted from when the first of its waiting machines was held for it, at its pass or its move into the group. A group that runs out of time stays held as TimedOut. A machine that passes or moves into it later waits a fresh timeout, and starts the group test if it completes the group. Defaults to 24h.
+    */
+    'groupWaitTimeout'?: string;
+    /**
     * JoinTimeout is how long a machine has to join the validation cluster once the platform starts joining it. Defaults to 1h.
     */
     'joinTimeout'?: string;
@@ -49,6 +53,12 @@ export class StorageV1NodeProviderValidationTier {
         {
             "name": "certificationPollInterval",
             "baseName": "certificationPollInterval",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "groupWaitTimeout",
+            "baseName": "groupWaitTimeout",
             "type": "string",
             "format": ""
         },
