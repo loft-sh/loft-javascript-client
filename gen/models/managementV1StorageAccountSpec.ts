@@ -12,6 +12,7 @@
 
 import { StorageV1Access } from '../models/storageV1Access.js';
 import { StorageV1UserOrTeam } from '../models/storageV1UserOrTeam.js';
+import { StorageV1VastTenantSection } from '../models/storageV1VastTenantSection.js';
 import { StorageV1WekaTenantSection } from '../models/storageV1WekaTenantSection.js';
 
 
@@ -38,12 +39,13 @@ export class ManagementV1StorageAccountSpec {
     /**
     * Import adopts a vendor tenant that exists already instead of creating one. Its administrative identity has to be in the credentials Secret already.
     */
-    '_import'?: boolean;
+    'import'?: boolean;
     'owner'?: StorageV1UserOrTeam;
     /**
-    * Profile names the StorageProfile whose tenant-level documents seed Weka at creation when Weka is empty. Informational afterwards.
+    * Profile names the StorageProfile whose tenant-level documents seed Weka or Vast at creation when both are empty. Informational afterwards.
     */
     'profile'?: string;
+    'vast'?: StorageV1VastTenantSection;
     'weka'?: StorageV1WekaTenantSection;
 
     static readonly discriminator: string | undefined = undefined;
@@ -74,7 +76,7 @@ export class ManagementV1StorageAccountSpec {
             "format": ""
         },
         {
-            "name": "_import",
+            "name": "import",
             "baseName": "import",
             "type": "boolean",
             "format": ""
@@ -89,6 +91,12 @@ export class ManagementV1StorageAccountSpec {
             "name": "profile",
             "baseName": "profile",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "vast",
+            "baseName": "vast",
+            "type": "StorageV1VastTenantSection",
             "format": ""
         },
         {

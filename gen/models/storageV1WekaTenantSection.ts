@@ -25,6 +25,10 @@ export class StorageV1WekaTenantSection {
     */
     'mountUser'?: any;
     /**
+    * S3User is the body of POST /users for the tenant\'s S3 identity, minus username, password, role (always S3) and org. posix_uid and posix_gid, the owner of objects written over S3, default to 0.
+    */
+    's3User'?: any;
+    /**
     * Tenant is the body of POST /tenants minus name, username and password.
     */
     'tenant'?: any;
@@ -41,6 +45,12 @@ export class StorageV1WekaTenantSection {
         {
             "name": "mountUser",
             "baseName": "mountUser",
+            "type": "any",
+            "format": ""
+        },
+        {
+            "name": "s3User",
+            "baseName": "s3User",
             "type": "any",
             "format": ""
         },

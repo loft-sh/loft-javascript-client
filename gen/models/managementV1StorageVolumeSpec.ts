@@ -12,6 +12,7 @@
 
 import { StorageV1Access } from '../models/storageV1Access.js';
 import { StorageV1UserOrTeam } from '../models/storageV1UserOrTeam.js';
+import { StorageV1VastVolumeSection } from '../models/storageV1VastVolumeSection.js';
 import { StorageV1WekaVolumeSection } from '../models/storageV1WekaVolumeSection.js';
 
 
@@ -28,22 +29,27 @@ export class ManagementV1StorageVolumeSpec {
     */
     'displayName'?: string;
     /**
-    * Encrypted creates the volume encrypted at rest. On WEKA the client encrypts on the host and a KMS has to wrap the key; without one the storage is refused. It wins over an encrypted key in the vendor section, and the two have to agree at creation. Set at creation only: a later change is reported by the Synced condition and never applied.
+    * Encrypted creates the volume encrypted at rest. On WEKA the client encrypts on the host and a KMS has to wrap the key; a storage the platform creates is refused without one. On VAST encryption is the cluster\'s, for every view, and a storage the platform creates is refused unless the cluster encrypts with an external key manager. It wins over an encrypted key in the vendor section, and the two have to agree at creation. Set at creation only, and a later change is never applied: on WEKA the Synced condition reports it; on VAST Synced does not, and the EncryptionMatched condition reports only whether the storage system\'s encryption differs from this field. An imported storage keeps the encryption the storage system reports, unchecked against the KMS, and the EncryptionMatched condition reports where that differs from this field.
     */
     'encrypted'?: boolean;
     /**
     * Import adopts a volume that exists already instead of creating it, and creates the tenant\'s StorageAccount in import mode when it does not exist yet. The platform never deletes what it did not create.
     */
-    '_import'?: boolean;
+    'import'?: boolean;
     'owner'?: StorageV1UserOrTeam;
     /**
     * Profile names the StorageProfile the storage is created from. Immutable.
     */
     'profile': string;
     /**
+    * Protocols are the protocols the storage offers, recorded from its profile when the storage is created next to its copy of the vendor section, so a later edit of the profile\'s protocols only affects storages created after it. s3 here gives the storage a bucket over its volume. Fixed once recorded. A storage created before the record existed gets it from its profile on its next reconcile.
+    */
+    'protocols'?: Array<ManagementV1StorageVolumeSpecProtocolsEnum>;
+    /**
     * Size is the capacity of the volume. Growing it grows the vendor quota first and the volume after; shrinking is passed to the vendor, which refuses it when used data does not fit.
     */
     'size': string;
+    'vast'?: StorageV1VastVolumeSection;
     'weka'?: StorageV1WekaVolumeSection;
 
     static readonly discriminator: string | undefined = undefined;
@@ -68,7 +74,7 @@ export class ManagementV1StorageVolumeSpec {
             "format": ""
         },
         {
-            "name": "_import",
+            "name": "import",
             "baseName": "import",
             "type": "boolean",
             "format": ""
@@ -86,9 +92,21 @@ export class ManagementV1StorageVolumeSpec {
             "format": ""
         },
         {
+            "name": "protocols",
+            "baseName": "protocols",
+            "type": "Array<ManagementV1StorageVolumeSpecProtocolsEnum>",
+            "format": ""
+        },
+        {
             "name": "size",
             "baseName": "size",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "vast",
+            "baseName": "vast",
+            "type": "StorageV1VastVolumeSection",
             "format": ""
         },
         {
@@ -104,5 +122,14 @@ export class ManagementV1StorageVolumeSpec {
 
     public constructor() {
     }
+}
+
+
+export enum ManagementV1StorageVolumeSpecProtocolsEnum {
+    Block = 'block',
+    Nfs = 'nfs',
+    Posix = 'posix',
+    S3 = 's3',
+    Smb = 'smb'
 }
 

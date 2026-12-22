@@ -17,7 +17,7 @@
 */
 export class StorageV1StorageVolumeUser {
     /**
-    * Default is true when that class is the cluster\'s default StorageClass.
+    * Default is true when that class is the cluster\'s default StorageClass. False for a machine.
     */
     'default'?: boolean;
     /**
@@ -25,7 +25,7 @@ export class StorageV1StorageVolumeUser {
     */
     'displayName'?: string;
     /**
-    * Kind is the consumer\'s kind, VirtualClusterInstance for a cluster.
+    * Kind is the consumer\'s kind, VirtualClusterInstance for a cluster and NodeClaim for a machine.
     */
     'kind': string;
     /**
@@ -41,7 +41,7 @@ export class StorageV1StorageVolumeUser {
     */
     'project'?: string;
     /**
-    * StorageClass is the class claims in the cluster name to use the storage.
+    * StorageClass is the class claims in the cluster name to use the storage. Empty for a machine.
     */
     'storageClass'?: string;
 
