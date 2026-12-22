@@ -10,9 +10,9 @@
  * Do not edit the class manually.
  */
 
-import { StorageV1MachineSelection } from '../models/storageV1MachineSelection.js';
 import { StorageV1MachineValidationGroup } from '../models/storageV1MachineValidationGroup.js';
 import { StorageV1MachineValidationInBand } from '../models/storageV1MachineValidationInBand.js';
+import { StorageV1MachineValidationProfileMachines } from '../models/storageV1MachineValidationProfileMachines.js';
 
 
 export class ManagementV1MachineValidationProfileSpec {
@@ -25,7 +25,7 @@ export class ManagementV1MachineValidationProfileSpec {
     */
     'displayName'?: string;
     'inBand'?: StorageV1MachineValidationInBand;
-    'machines'?: StorageV1MachineSelection;
+    'machines'?: StorageV1MachineValidationProfileMachines;
     /**
     * OutOfBand holds the checks the controller reads from a BMC without running anything on the machine, such as firmware settings.
     */
@@ -55,7 +55,7 @@ export class ManagementV1MachineValidationProfileSpec {
         {
             "name": "machines",
             "baseName": "machines",
-            "type": "StorageV1MachineSelection",
+            "type": "StorageV1MachineValidationProfileMachines",
             "format": ""
         },
         {

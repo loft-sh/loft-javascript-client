@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 
+import { ManagementV1ConnectorStorageS3Spec } from '../models/managementV1ConnectorStorageS3Spec.js';
 import { ManagementV1ConnectorStorageWekaClientSpec } from '../models/managementV1ConnectorStorageWekaClientSpec.js';
 
 
@@ -34,8 +35,9 @@ export class ManagementV1ConnectorStorageWekaSpec {
     * Password is its password. Data key \"password\". Required on create. A credential (see the type comment): an empty value on update keeps the stored one.
     */
     'password'?: string;
+    's3'?: ManagementV1ConnectorStorageS3Spec;
     /**
-    * TenantPrefix is prepended to platform tenant names on the WEKA side, so several platforms can share one cluster. Data key \"tenantPrefix\".
+    * TenantPrefix is prepended to platform tenant names on the WEKA side, so several platforms can share one cluster. It cannot be changed in place while any storage account uses the connector, and the connector cannot be deleted while storage refers to it, so it is not recreated with another one either. Data key \"tenantPrefix\".
     */
     'tenantPrefix'?: string;
     /**
@@ -74,6 +76,12 @@ export class ManagementV1ConnectorStorageWekaSpec {
             "name": "password",
             "baseName": "password",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "s3",
+            "baseName": "s3",
+            "type": "ManagementV1ConnectorStorageS3Spec",
             "format": ""
         },
         {

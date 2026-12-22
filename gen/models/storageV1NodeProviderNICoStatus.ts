@@ -10,8 +10,8 @@
  * Do not edit the class manually.
  */
 
+import { StorageV1NodeProviderNICoAPIStatus } from '../models/storageV1NodeProviderNICoAPIStatus.js';
 import { StorageV1NodeProviderNICoBMCProxyStatus } from '../models/storageV1NodeProviderNICoBMCProxyStatus.js';
-import { StorageV1NodeProviderNICoNVLinkDomain } from '../models/storageV1NodeProviderNICoNVLinkDomain.js';
 import { StorageV1NodeProviderNICoSSHConsoleStatus } from '../models/storageV1NodeProviderNICoSSHConsoleStatus.js';
 
 
@@ -19,26 +19,23 @@ import { StorageV1NodeProviderNICoSSHConsoleStatus } from '../models/storageV1No
 * NodeProviderNICoStatus is what a NICo node provider publishes about itself.
 */
 export class StorageV1NodeProviderNICoStatus {
+    'api'?: StorageV1NodeProviderNICoAPIStatus;
     'bmcProxy'?: StorageV1NodeProviderNICoBMCProxyStatus;
-    /**
-    * NVLinkDomains is the NVLink domain inventory of the provider\'s site, one entry per domain key. It is only published when the site reports NVLink partitioning and Flow.
-    */
-    'nvLinkDomains'?: Array<StorageV1NodeProviderNICoNVLinkDomain>;
     'sshConsole'?: StorageV1NodeProviderNICoSSHConsoleStatus;
 
     static readonly discriminator: string | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
         {
-            "name": "bmcProxy",
-            "baseName": "bmcProxy",
-            "type": "StorageV1NodeProviderNICoBMCProxyStatus",
+            "name": "api",
+            "baseName": "api",
+            "type": "StorageV1NodeProviderNICoAPIStatus",
             "format": ""
         },
         {
-            "name": "nvLinkDomains",
-            "baseName": "nvLinkDomains",
-            "type": "Array<StorageV1NodeProviderNICoNVLinkDomain>",
+            "name": "bmcProxy",
+            "baseName": "bmcProxy",
+            "type": "StorageV1NodeProviderNICoBMCProxyStatus",
             "format": ""
         },
         {

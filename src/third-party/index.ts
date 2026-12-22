@@ -1,4 +1,3 @@
-export * from "./fabric"
 export * from "./kubevirt"
 export * from "./metal3"
 export * from "./multus"

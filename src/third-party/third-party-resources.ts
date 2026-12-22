@@ -1,4 +1,3 @@
-import { FabricResources, FabricResourcesList } from "./fabric/fabric"
 import { GatewayApiResources, GatewayApiResourcesList } from "./gateway-api/gateway-api"
 import { KubeVirtResources, KubeVirtResourcesList } from "./kubevirt/kubevirt"
 import { Metal3Resources, Metal3ResourcesList } from "./metal3/metal3"
@@ -11,8 +10,7 @@ export type ThirdPartyResourcesList = Metal3ResourcesList &
   MultusResourcesList &
   GatewayApiResourcesList &
   VClusterDeviceResourcesList &
-  NICoResourcesList &
-  FabricResourcesList
+  NICoResourcesList
 
 export const ThirdPartyResources: ThirdPartyResourcesList = {
   ...Metal3Resources,
@@ -21,5 +19,4 @@ export const ThirdPartyResources: ThirdPartyResourcesList = {
   ...GatewayApiResources,
   ...VClusterDeviceResources,
   ...NICoResources,
-  ...FabricResources,
 } as const
