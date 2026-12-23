@@ -10,7 +10,6 @@
  * Do not edit the class manually.
  */
 
-import { ManagementV1SelfLinuxUser } from '../models/managementV1SelfLinuxUser.js';
 import { ManagementV1UserInfo } from '../models/managementV1UserInfo.js';
 import { StorageV1AccessKeyScope } from '../models/storageV1AccessKeyScope.js';
 import { StorageV1EntityInfo } from '../models/storageV1EntityInfo.js';
@@ -31,10 +30,6 @@ export class ManagementV1SelfStatus {
     */
     'chatAuthToken'?: string;
     /**
-    * ExternalClustersAllowed reports whether the described subject\'s tenant allows importing externally deployed clusters: its tenant\'s setting, or true outside any tenant. It does not account for RBAC: registering a cluster still needs create on registervirtualclusters. Unset if it could not be determined.
-    */
-    'externalClustersAllowed'?: boolean;
-    /**
     * The groups of the currently logged in user
     */
     'groups'?: Array<string>;
@@ -42,7 +37,6 @@ export class ManagementV1SelfStatus {
     * InstanceID is the loft instance id
     */
     'instanceID'?: string;
-    'linuxUser'?: ManagementV1SelfLinuxUser;
     /**
     * LoftHost is the host of the loft instance
     */
@@ -90,12 +84,6 @@ export class ManagementV1SelfStatus {
             "format": ""
         },
         {
-            "name": "externalClustersAllowed",
-            "baseName": "externalClustersAllowed",
-            "type": "boolean",
-            "format": ""
-        },
-        {
             "name": "groups",
             "baseName": "groups",
             "type": "Array<string>",
@@ -105,12 +93,6 @@ export class ManagementV1SelfStatus {
             "name": "instanceID",
             "baseName": "instanceID",
             "type": "string",
-            "format": ""
-        },
-        {
-            "name": "linuxUser",
-            "baseName": "linuxUser",
-            "type": "ManagementV1SelfLinuxUser",
             "format": ""
         },
         {

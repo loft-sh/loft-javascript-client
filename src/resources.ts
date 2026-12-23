@@ -22,15 +22,11 @@ import {
   V1StorageClassList,
 } from "@kubernetes/client-node"
 
-import { IronicNode, IronicNodeAbort } from "./ironicnode"
-import { Metal3BMCConsole, Metal3BMCRedfish } from "./metal3bmc"
-import { SerialConsole } from "./serialconsole"
 import { ThirdPartyResources, ThirdPartyResourcesList } from "./third-party/third-party-resources"
 import {
   APIExtensionsGroup,
   APIExtensionsVersion,
   GroupVersionResource,
-  LoftSchemeGroup,
   LoftSchemeGroupCluster,
   LoftSchemeVersion,
   LoftSchemeVersionCluster,
@@ -39,12 +35,6 @@ import {
 
 export const Resources: {
   ClusterV1SleepModeConfig: GroupVersionResource<ClusterV1SleepModeConfig>
-  ClusterV1IronicNode: GroupVersionResource<IronicNode>
-  ClusterV1IronicNodeAbort: GroupVersionResource<IronicNodeAbort>
-  ClusterV1Metal3BMCRedfish: GroupVersionResource<Metal3BMCRedfish>
-  ClusterV1Metal3BMCConsole: GroupVersionResource<Metal3BMCConsole>
-  ManagementV1MachineConsole: GroupVersionResource<SerialConsole>
-  ManagementV1NodeClaimConsole: GroupVersionResource<SerialConsole>
   CustomResourceDefinition: GroupVersionResource<V1CustomResourceDefinition>
   StorageV1ClusterQuota: GroupVersionResource<StorageV1ClusterQuota>
   StorageV1AccessKey: GroupVersionResource<StorageV1AccessKey>
@@ -77,54 +67,6 @@ export const Resources: {
     version: LoftSchemeVersionCluster,
     resource: "sleepmodeconfigs",
     kind: "SleepModeConfig",
-    namespaced: true,
-  },
-  ClusterV1IronicNode: {
-    group: LoftSchemeGroupCluster,
-    version: LoftSchemeVersionCluster,
-    resource: "ironicnodes",
-    kind: "IronicNode",
-    namespaced: true,
-  },
-  ClusterV1IronicNodeAbort: {
-    group: LoftSchemeGroupCluster,
-    version: LoftSchemeVersionCluster,
-    resource: "ironicnodes",
-    subResource: "abort",
-    kind: "IronicNodeAbort",
-    namespaced: true,
-  },
-  ClusterV1Metal3BMCRedfish: {
-    group: LoftSchemeGroupCluster,
-    version: LoftSchemeVersionCluster,
-    resource: "metal3bmcs",
-    subResource: "redfish",
-    kind: "Metal3BMCRedfish",
-    namespaced: true,
-  },
-  ClusterV1Metal3BMCConsole: {
-    group: LoftSchemeGroupCluster,
-    version: LoftSchemeVersionCluster,
-    resource: "metal3bmcs",
-    subResource: "console",
-    kind: "Metal3BMCConsole",
-    namespaced: true,
-  },
-  // The serial console of a Machine or a NodeClaim, opened by the management API whatever the
-  // provider. Connect-only, like pods/exec, so the generator lists neither.
-  ManagementV1MachineConsole: {
-    group: LoftSchemeGroup,
-    version: LoftSchemeVersion,
-    resource: "machines",
-    subResource: "console",
-    kind: "MachineConsole",
-  },
-  ManagementV1NodeClaimConsole: {
-    group: LoftSchemeGroup,
-    version: LoftSchemeVersion,
-    resource: "nodeclaims",
-    subResource: "console",
-    kind: "NodeClaimConsole",
     namespaced: true,
   },
   CustomResourceDefinition: {
