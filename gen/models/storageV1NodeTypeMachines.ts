@@ -10,29 +10,27 @@
  * Do not edit the class manually.
  */
 
+import { V1LabelSelector } from '../models/V1LabelSelector.js';
 
 
 /**
-* MachineValidationConfigMapRef references a ConfigMap by name.
+* NodeTypeMachines selects the machines a node type draws from.
 */
-export class StorageV1MachineValidationConfigMapRef {
-    /**
-    * Name is the name of the ConfigMap.
-    */
-    'name': string;
+export class StorageV1NodeTypeMachines {
+    'selector'?: V1LabelSelector;
 
     static readonly discriminator: string | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
         {
-            "name": "name",
-            "baseName": "name",
-            "type": "string",
+            "name": "selector",
+            "baseName": "selector",
+            "type": "V1LabelSelector",
             "format": ""
         }    ];
 
     static getAttributeTypeMap() {
-        return StorageV1MachineValidationConfigMapRef.attributeTypeMap;
+        return StorageV1NodeTypeMachines.attributeTypeMap;
     }
 
     public constructor() {

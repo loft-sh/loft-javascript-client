@@ -1,8 +1,5 @@
 import { ManagementV1Self } from "@gen/models/managementV1Self"
 import { ManagementV1SelfSubjectAccessReview } from "@gen/models/managementV1SelfSubjectAccessReview"
-import { ManagementV1SelfSubjectAccessReviewStatus } from "@gen/models/managementV1SelfSubjectAccessReviewStatus"
-import { V1ResourceAttributes } from "@gen/models/V1ResourceAttributes"
-import { V1SubjectAccessReviewStatus } from "@gen/models/V1SubjectAccessReviewStatus"
 import {
   V1APIGroup,
   V1APIGroupList,
@@ -47,7 +44,7 @@ import {
   V1Table,
   VersionV1Version,
 } from "./types"
-import { arr } from "@loft-enterprise/shared"
+import { arrStrict } from "@loft-enterprise/shared"
 
 const CookieOptions: Cookies.CookieAttributes = {
   secure: true,
@@ -65,15 +62,6 @@ const K8S_WEBSOCKET_PROTOCOLS = [
   "v2.channel.k8s.io",
   "channel.k8s.io",
 ]
-
-// The review endpoint rejects a request with more reviews than this.
-const MAX_REVIEWS_PER_REQUEST = 1024
-
-function isAllowed(
-  status: V1SubjectAccessReviewStatus | ManagementV1SelfSubjectAccessReviewStatus | undefined
-): boolean {
-  return !!(status?.allowed && !status.denied)
-}
 
 export function getApiHost(): string {
   // development
@@ -174,33 +162,6 @@ class Client {
     this.apiHost = apiHost || getApiHost()
     this.wsHost = wsHost || getWebSocketHost()
     this.accessKey = accessKey || Client.getAccessKey()
-  }
-
-  public async canIBatch(reviews: V1ResourceAttributes[]): Promise<Result<boolean[]>> {
-    const allowed: boolean[] = []
-
-    for (let start = 0; start < reviews.length; start += MAX_REVIEWS_PER_REQUEST) {
-      const chunk = reviews.slice(start, start + MAX_REVIEWS_PER_REQUEST)
-      const review = NewResource(Resources.ManagementV1SelfSubjectAccessReview)
-      review.spec = { reviews: chunk.map((resourceAttributes) => ({ resourceAttributes })) }
-
-      const response = await this.management(Resources.ManagementV1SelfSubjectAccessReview).Create(
-        review
-      )
-      if (response.err) {
-        return response
-      }
-
-      // A server without spec.reviews drops the field and answers without statuses.
-      const statuses = arr(response.val.status?.statuses)
-      if (statuses.length !== chunk.length) {
-        return Return.Failed(`access review answered ${statuses.length} of ${chunk.length} reviews`)
-      }
-
-      allowed.push(...statuses.map(isAllowed))
-    }
-
-    return Return.Value(allowed)
   }
 
   public async getUser(): Promise<Result<string>> {
@@ -790,7 +751,7 @@ class Client {
         headers["Impersonate-User"] = impersonatedUser.subject
       }
 
-      ;[...arr(impersonatedUser.groups), ...arr(extraGroups)].forEach((group) => {
+      ;[...arrStrict(impersonatedUser.groups), ...arrStrict(extraGroups)].forEach((group) => {
         if (headers["Impersonate-Joined-Group"]) {
           headers["Impersonate-Joined-Group"] += ", " + group
         } else {
@@ -990,7 +951,7 @@ class Request<T> {
     }
 
     let promises = []
-    for (let j = 0; j < arr(apiVersionsResult.val.versions).length; j++) {
+    for (let j = 0; j < arrStrict(apiVersionsResult.val.versions).length; j++) {
       promises.push(
         (async (index: number) => {
           const version = apiVersionsResult.val.versions[index]
@@ -1036,12 +997,12 @@ class Request<T> {
     }
 
     // get all versions and retrieve resources
-    for (let i = 0; i < arr(apisGroupListResult.val.groups).length; i++) {
+    for (let i = 0; i < arrStrict(apisGroupListResult.val.groups).length; i++) {
       const group = apisGroupListResult.val.groups[i]
       if (group === undefined) {
         continue
       }
-      for (let j = 0; j < arr(group.versions).length; j++) {
+      for (let j = 0; j < arrStrict(group.versions).length; j++) {
         promises.push(
           (async (index: number, group: V1APIGroup) => {
             const version = group.versions[index]
@@ -1424,7 +1385,7 @@ class Request<T> {
       return response
     }
 
-    return Return.Value(isAllowed(response.val.status))
+    return Return.Value(!!(response.val.status?.allowed && !response.val.status.denied))
   }
 }
 

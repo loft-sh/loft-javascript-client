@@ -17,12 +17,6 @@ import { ManagementV1NetworkEnvironmentData } from '../models/managementV1Networ
 import { ManagementV1NodeClaimData } from '../models/managementV1NodeClaimData.js';
 import { ManagementV1NodeProviderCalculateCostResult } from '../models/managementV1NodeProviderCalculateCostResult.js';
 import { ManagementV1NodeProviderExecResult } from '../models/managementV1NodeProviderExecResult.js';
-import { ManagementV1NodeProviderNICoCapacityResult } from '../models/managementV1NodeProviderNICoCapacityResult.js';
-import { ManagementV1NodeProviderNICoDiagnosticsResult } from '../models/managementV1NodeProviderNICoDiagnosticsResult.js';
-import { ManagementV1NodeProviderNICoMachineResult } from '../models/managementV1NodeProviderNICoMachineResult.js';
-import { ManagementV1NodeProviderNICoNodeClaimTraceResult } from '../models/managementV1NodeProviderNICoNodeClaimTraceResult.js';
-import { ManagementV1NodeProviderNICoSiteInventoryResult } from '../models/managementV1NodeProviderNICoSiteInventoryResult.js';
-import { ManagementV1NodeProviderNICoTenantResult } from '../models/managementV1NodeProviderNICoTenantResult.js';
 import { ManagementV1NodeProviderTerraformValidateResult } from '../models/managementV1NodeProviderTerraformValidateResult.js';
 import { StorageV1AccessKey } from '../models/storageV1AccessKey.js';
 import { UiV1UISettings } from '../models/uiV1UISettings.js';
@@ -36,12 +30,6 @@ export class ManagementV1KioskSpec {
     'nodeClaimData'?: ManagementV1NodeClaimData;
     'nodeProviderCalculateCostResult'?: ManagementV1NodeProviderCalculateCostResult;
     'nodeProviderExecResult'?: ManagementV1NodeProviderExecResult;
-    'nodeProviderNICoCapacityResult'?: ManagementV1NodeProviderNICoCapacityResult;
-    'nodeProviderNICoDiagnosticsResult'?: ManagementV1NodeProviderNICoDiagnosticsResult;
-    'nodeProviderNICoMachineResult'?: ManagementV1NodeProviderNICoMachineResult;
-    'nodeProviderNICoNodeClaimTraceResult'?: ManagementV1NodeProviderNICoNodeClaimTraceResult;
-    'nodeProviderNICoSiteInventoryResult'?: ManagementV1NodeProviderNICoSiteInventoryResult;
-    'nodeProviderNICoTenantResult'?: ManagementV1NodeProviderNICoTenantResult;
     'nodeProviderTerraformValidateResult'?: ManagementV1NodeProviderTerraformValidateResult;
     'sleepModeConfig'?: ClusterV1SleepModeConfig;
     'storageClusterQuota'?: StorageV1ClusterQuota;
@@ -89,42 +77,6 @@ export class ManagementV1KioskSpec {
             "name": "nodeProviderExecResult",
             "baseName": "nodeProviderExecResult",
             "type": "ManagementV1NodeProviderExecResult",
-            "format": ""
-        },
-        {
-            "name": "nodeProviderNICoCapacityResult",
-            "baseName": "nodeProviderNICoCapacityResult",
-            "type": "ManagementV1NodeProviderNICoCapacityResult",
-            "format": ""
-        },
-        {
-            "name": "nodeProviderNICoDiagnosticsResult",
-            "baseName": "nodeProviderNICoDiagnosticsResult",
-            "type": "ManagementV1NodeProviderNICoDiagnosticsResult",
-            "format": ""
-        },
-        {
-            "name": "nodeProviderNICoMachineResult",
-            "baseName": "nodeProviderNICoMachineResult",
-            "type": "ManagementV1NodeProviderNICoMachineResult",
-            "format": ""
-        },
-        {
-            "name": "nodeProviderNICoNodeClaimTraceResult",
-            "baseName": "nodeProviderNICoNodeClaimTraceResult",
-            "type": "ManagementV1NodeProviderNICoNodeClaimTraceResult",
-            "format": ""
-        },
-        {
-            "name": "nodeProviderNICoSiteInventoryResult",
-            "baseName": "nodeProviderNICoSiteInventoryResult",
-            "type": "ManagementV1NodeProviderNICoSiteInventoryResult",
-            "format": ""
-        },
-        {
-            "name": "nodeProviderNICoTenantResult",
-            "baseName": "nodeProviderNICoTenantResult",
-            "type": "ManagementV1NodeProviderNICoTenantResult",
             "format": ""
         },
         {

@@ -18,7 +18,6 @@ import { StorageV1TenantNodeTypes } from '../models/storageV1TenantNodeTypes.js'
 import { StorageV1TenantOSImages } from '../models/storageV1TenantOSImages.js';
 import { StorageV1TenantPlatformConfig } from '../models/storageV1TenantPlatformConfig.js';
 import { StorageV1TenantSSHKeys } from '../models/storageV1TenantSSHKeys.js';
-import { StorageV1TenantSlurm } from '../models/storageV1TenantSlurm.js';
 import { StorageV1TenantTemplates } from '../models/storageV1TenantTemplates.js';
 import { StorageV1UserOrTeam } from '../models/storageV1UserOrTeam.js';
 
@@ -46,7 +45,6 @@ export class ManagementV1TenantSpec {
     'osImages'?: StorageV1TenantOSImages;
     'owner'?: StorageV1UserOrTeam;
     'platformConfig'?: StorageV1TenantPlatformConfig;
-    'slurm'?: StorageV1TenantSlurm;
     'sshKeys'?: StorageV1TenantSSHKeys;
     'templates'?: StorageV1TenantTemplates;
 
@@ -111,12 +109,6 @@ export class ManagementV1TenantSpec {
             "name": "platformConfig",
             "baseName": "platformConfig",
             "type": "StorageV1TenantPlatformConfig",
-            "format": ""
-        },
-        {
-            "name": "slurm",
-            "baseName": "slurm",
-            "type": "StorageV1TenantSlurm",
             "format": ""
         },
         {
