@@ -10,7 +10,6 @@
  * Do not edit the class manually.
  */
 
-import { ManagementV1SlurmTemplate } from '../models/managementV1SlurmTemplate.js';
 import { ManagementV1SpaceTemplate } from '../models/managementV1SpaceTemplate.js';
 import { ManagementV1VirtualClusterTemplate } from '../models/managementV1VirtualClusterTemplate.js';
 import { V1ObjectMeta } from '../models/V1ObjectMeta.js';
@@ -21,10 +20,6 @@ export class ManagementV1ProjectTemplates {
     * APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
     */
     'apiVersion'?: string;
-    /**
-    * DefaultSlurmTemplate is the default Slurm template for the project
-    */
-    'defaultSlurmTemplate'?: string;
     /**
     * DefaultSpaceTemplate
     */
@@ -38,10 +33,6 @@ export class ManagementV1ProjectTemplates {
     */
     'kind'?: string;
     'metadata'?: V1ObjectMeta;
-    /**
-    * SlurmTemplates holds all the allowed Slurm templates
-    */
-    'slurmTemplates'?: Array<ManagementV1SlurmTemplate>;
     /**
     * SpaceTemplates holds all the allowed space templates
     */
@@ -57,12 +48,6 @@ export class ManagementV1ProjectTemplates {
         {
             "name": "apiVersion",
             "baseName": "apiVersion",
-            "type": "string",
-            "format": ""
-        },
-        {
-            "name": "defaultSlurmTemplate",
-            "baseName": "defaultSlurmTemplate",
             "type": "string",
             "format": ""
         },
@@ -88,12 +73,6 @@ export class ManagementV1ProjectTemplates {
             "name": "metadata",
             "baseName": "metadata",
             "type": "V1ObjectMeta",
-            "format": ""
-        },
-        {
-            "name": "slurmTemplates",
-            "baseName": "slurmTemplates",
-            "type": "Array<ManagementV1SlurmTemplate>",
             "format": ""
         },
         {
