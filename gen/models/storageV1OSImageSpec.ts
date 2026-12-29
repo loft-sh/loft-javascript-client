@@ -11,7 +11,6 @@
  */
 
 import { StorageV1Access } from '../models/storageV1Access.js';
-import { StorageV1OSImageSource } from '../models/storageV1OSImageSource.js';
 import { StorageV1UserOrTeam } from '../models/storageV1UserOrTeam.js';
 
 
@@ -21,10 +20,6 @@ export class StorageV1OSImageSpec {
     */
     'access'?: Array<StorageV1Access>;
     /**
-    * ConnectorRef names the image store connector holding this image\'s blob. Empty means a properties-only image. Immutable once set.
-    */
-    'connectorRef'?: string;
-    /**
     * Description describes an OS image
     */
     'description'?: string;
@@ -32,16 +27,11 @@ export class StorageV1OSImageSpec {
     * DisplayName is the name that should be displayed in the UI
     */
     'displayName'?: string;
-    /**
-    * Format is the on-disk format of the image blob and part of the object key. Immutable once set.
-    */
-    'format'?: string;
     'owner'?: StorageV1UserOrTeam;
     /**
     * Properties is the configuration for the OS image
     */
     'properties'?: { [key: string]: string; };
-    'source'?: StorageV1OSImageSource;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -50,12 +40,6 @@ export class StorageV1OSImageSpec {
             "name": "access",
             "baseName": "access",
             "type": "Array<StorageV1Access>",
-            "format": ""
-        },
-        {
-            "name": "connectorRef",
-            "baseName": "connectorRef",
-            "type": "string",
             "format": ""
         },
         {
@@ -71,12 +55,6 @@ export class StorageV1OSImageSpec {
             "format": ""
         },
         {
-            "name": "format",
-            "baseName": "format",
-            "type": "string",
-            "format": ""
-        },
-        {
             "name": "owner",
             "baseName": "owner",
             "type": "StorageV1UserOrTeam",
@@ -86,12 +64,6 @@ export class StorageV1OSImageSpec {
             "name": "properties",
             "baseName": "properties",
             "type": "{ [key: string]: string; }",
-            "format": ""
-        },
-        {
-            "name": "source",
-            "baseName": "source",
-            "type": "StorageV1OSImageSource",
             "format": ""
         }    ];
 
