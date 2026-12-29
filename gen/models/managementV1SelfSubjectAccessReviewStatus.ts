@@ -10,30 +10,25 @@
  * Do not edit the class manually.
  */
 
-import { V1SubjectAccessReviewStatus } from '../models/V1SubjectAccessReviewStatus.js';
 
 
 export class ManagementV1SelfSubjectAccessReviewStatus {
     /**
-    * allowed is required. True if the action would be allowed, false otherwise.
+    * Allowed is required. True if the action would be allowed, false otherwise.
     */
     'allowed': boolean;
     /**
-    * denied is optional. True if the action would be denied, otherwise false. If both allowed is false and denied is false, then the authorizer has no opinion on whether to authorize the action. Denied may not be true if Allowed is true.
+    * Denied is optional. True if the action would be denied, otherwise false. If both allowed is false and denied is false, then the authorizer has no opinion on whether to authorize the action. Denied may not be true if Allowed is true.
     */
     'denied'?: boolean;
     /**
-    * evaluationError is an indication that some error occurred during the authorization check. It is entirely possible to get an error and be able to continue determine authorization status in spite of it. For instance, RBAC can be missing a role, but enough roles are still present and bound to reason about the request.
+    * EvaluationError is an indication that some error occurred during the authorization check. It is entirely possible to get an error and be able to continue determine authorization status in spite of it. For instance, RBAC can be missing a role, but enough roles are still present and bound to reason about the request.
     */
     'evaluationError'?: string;
     /**
-    * reason is optional.  It indicates why a request was allowed or denied.
+    * Reason is optional.  It indicates why a request was allowed or denied.
     */
     'reason'?: string;
-    /**
-    * Statuses holds one result for each entry of spec.reviews, in the same order. When spec.reviews is set, only Statuses carries results.
-    */
-    'statuses'?: Array<V1SubjectAccessReviewStatus>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -60,12 +55,6 @@ export class ManagementV1SelfSubjectAccessReviewStatus {
             "name": "reason",
             "baseName": "reason",
             "type": "string",
-            "format": ""
-        },
-        {
-            "name": "statuses",
-            "baseName": "statuses",
-            "type": "Array<V1SubjectAccessReviewStatus>",
             "format": ""
         }    ];
 
