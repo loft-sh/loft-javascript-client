@@ -1,7 +1,13 @@
 import { V1APIResourceList } from "@kubernetes/client-node"
 
 import { GroupVersionResource, Unstructured } from "./types"
-import { arr } from "@loft-enterprise/shared"
+
+/**
+ * @deprecated Use arrStrict from shared instead.
+ */
+export function arr<T>(array: T[] | undefined | null): T[] {
+  return !array ? [] : array
+}
 
 export function parseResourceList(
   group: string,
